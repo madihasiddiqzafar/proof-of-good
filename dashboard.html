@@ -1,0 +1,607 @@
+<!doctype html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Proof of Good | Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
+    <script src="https://bundle.run/buffer@6.0.3"></script>
+    <script>
+      window.Buffer = buffer.Buffer;
+    </script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              outline: "#727973",
+              "inverse-on-surface": "#f3f0eb",
+              "error-container": "#ffdad6",
+              "on-secondary-fixed": "#380d00",
+              "on-background": "#1c1c19",
+              "on-tertiary-fixed": "#131d1c",
+              "surface-variant": "#e5e2dd",
+              "on-surface": "#1c1c19",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#b0cdbb",
+              "tertiary-fixed-dim": "#bdc9c6",
+              "on-primary-fixed-variant": "#324c3e",
+              "surface-dim": "#dcdad5",
+              primary: "#173124",
+              background: "#fcf9f4",
+              "surface-container": "#f0ede8",
+              "on-secondary-container": "#762f12",
+              "on-secondary": "#ffffff",
+              "surface-bright": "#fcf9f4",
+              "outline-variant": "#c2c8c2",
+              "surface-container-low": "#f6f3ee",
+              "secondary-fixed-dim": "#ffb59b",
+              "on-tertiary-container": "#a5b1ae",
+              "on-tertiary": "#ffffff",
+              "surface-container-highest": "#e5e2dd",
+              "secondary-container": "#fe9974",
+              "tertiary-fixed": "#d9e5e2",
+              "on-tertiary-fixed-variant": "#3e4947",
+              "on-surface-variant": "#424844",
+              "primary-container": "#2d4739",
+              "secondary-fixed": "#ffdbcf",
+              "surface-container-high": "#ebe8e3",
+              "on-secondary-fixed-variant": "#783114",
+              "inverse-surface": "#31302d",
+              error: "#ba1a1a",
+              secondary: "#974729",
+              "on-primary": "#ffffff",
+              "on-primary-fixed": "#062014",
+              surface: "#fcf9f4",
+              "tertiary-container": "#394442",
+              tertiary: "#232e2c",
+              "surface-tint": "#496455",
+              "on-error-container": "#93000a",
+              "on-error": "#ffffff",
+              "on-primary-container": "#98b5a3",
+              "inverse-primary": "#b0cdbb",
+              "primary-fixed": "#ccead6",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              md: "24px",
+              lg: "48px",
+              sm: "12px",
+              xs: "4px",
+              xl: "80px",
+              unit: "8px",
+              margin: "32px",
+              gutter: "24px",
+            },
+            fontFamily: {
+              h3: ["Newsreader"],
+              h2: ["Newsreader"],
+              h1: ["Newsreader"],
+              button: ["Be Vietnam Pro"],
+              "label-sm": ["Be Vietnam Pro"],
+              "body-md": ["Be Vietnam Pro"],
+              "body-lg": ["Be Vietnam Pro"],
+            },
+            fontSize: {
+              h3: ["28px", { lineHeight: "1.3", fontWeight: "500" }],
+              h2: [
+                "36px",
+                {
+                  lineHeight: "1.2",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              h1: [
+                "48px",
+                {
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "600",
+                },
+              ],
+              button: ["16px", { lineHeight: "1.0", fontWeight: "600" }],
+              "label-sm": [
+                "14px",
+                {
+                  lineHeight: "1.4",
+                  letterSpacing: "0.02em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+              "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .grainy-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      #toast {
+        transition: opacity 0.3s ease;
+      }
+      .sol-balance {
+        transition: color 0.5s ease;
+      }
+      .balance-up {
+        color: #173124 !important;
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface font-body-md">
+    <div class="grainy-overlay"></div>
+
+    <!-- Guest Banner -->
+    <div
+      id="guestBanner"
+      class="hidden fixed top-[72px] left-0 w-full z-40 bg-secondary-fixed text-on-secondary-container px-gutter py-3 text-center font-label-sm"
+    >
+      👁 <strong>Judge / Guest Mode</strong> — You are viewing a read-only demo
+      wallet. Connect your own Phantom wallet to interact.
+    </div>
+
+    <!-- Toast -->
+    <div
+      id="toast"
+      class="fixed top-24 left-1/2 -translate-x-1/2 z-[9998] opacity-0 pointer-events-none"
+      style="transition: opacity 0.3s ease; min-width: 320px"
+    >
+      <div
+        class="bg-primary-container text-on-primary-container px-6 py-3 rounded-2xl font-label-sm shadow-lg"
+      >
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm" id="toast-icon"
+            >check_circle</span
+          >
+          <span id="toast-msg"></span>
+        </div>
+        <a
+          id="explorerLink"
+          href="#"
+          target="_blank"
+          class="hidden text-xs underline opacity-70 block mt-1"
+          >View on Solana Explorer →</a
+        >
+      </div>
+    </div>
+
+    <!-- Network Error Banner -->
+    <div
+      id="networkError"
+      class="hidden fixed top-[72px] left-0 w-full z-40 bg-error text-on-error px-gutter py-3 text-center font-label-sm"
+    >
+      ⚠️ <strong>Mainnet detected!</strong> Switch Phantom to Devnet: Settings →
+      Developer Settings → Change Network → Devnet
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full bg-surface-container-low z-50 shadow-sm">
+      <div
+        class="flex justify-between items-center px-gutter py-4 max-w-[1280px] mx-auto"
+      >
+        <a href="index.html" class="font-h2 text-h2 font-semibold text-primary"
+          >Proof of Good</a
+        >
+        <nav class="hidden md:flex items-center gap-lg">
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="index.html"
+            >Home</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="missions.html"
+            >Missions</a
+          >
+          <a
+            class="text-primary font-bold border-b-2 border-primary font-label-sm"
+            href="dashboard.html"
+            >Dashboard</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="company.html"
+            >Company</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="whats-next.html"
+            >What's Next</a
+          >
+          <button
+            id="connectBtn"
+            onclick="connectWallet()"
+            class="bg-primary text-on-primary px-6 py-3 rounded-full font-button active:scale-95 transition-transform"
+          >
+            Connect Wallet
+          </button>
+          <button
+            onclick="window.POG.connectAsGuest('user', onGuestConnected)"
+            class="border-2 border-primary text-primary px-4 py-2 rounded-full font-button text-sm active:scale-95 transition-transform"
+          >
+            👁 Judge View
+          </button>
+        </nav>
+        <button class="p-2 text-primary md:hidden">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="pt-[80px] pb-32">
+      <!-- Wallet gate -->
+      <div
+        id="walletGate"
+        class="min-h-[60vh] flex flex-col items-center justify-center text-center px-gutter py-xl"
+      >
+        <span
+          class="material-symbols-outlined text-[80px] text-on-surface-variant mb-md"
+          >account_balance_wallet</span
+        >
+        <h2 class="font-h2 text-h2 text-primary mb-sm">Connect Your Wallet</h2>
+        <p class="font-body-lg text-on-surface-variant mb-lg max-w-md">
+          Connect Phantom on Devnet to view your missions, balances, and earned
+          rewards.
+        </p>
+        <p class="font-label-sm text-error mb-lg">
+          ⚠️ Devnet only — Mainnet wallets will be blocked
+        </p>
+        <button
+          onclick="connectWallet()"
+          class="bg-primary text-on-primary px-8 py-4 rounded-full font-button text-lg active:scale-95 transition-transform"
+        >
+          Connect Wallet
+        </button>
+      </div>
+
+      <!-- Dashboard (shown after connect) -->
+      <div
+        id="dashContent"
+        class="hidden max-w-[1280px] mx-auto px-gutter py-xl"
+      >
+        <div class="mb-xl">
+          <h1 class="font-h1 text-h1 text-primary mb-xs">
+            Welcome, <span id="walletShort">Steward</span>
+          </h1>
+          <p class="font-body-lg text-on-surface-variant">
+            Your live on-chain impact dashboard — Solana Devnet
+          </p>
+        </div>
+
+        <!-- Wallet card + airdrop -->
+        <div class="bg-primary-container rounded-2xl p-lg mb-xl">
+          <div class="grid md:grid-cols-3 gap-lg items-center">
+            <div class="md:col-span-2">
+              <p
+                class="font-label-sm text-on-primary-container opacity-70 uppercase tracking-wider mb-xs"
+              >
+                Wallet Address
+              </p>
+              <p
+                class="font-mono text-on-primary-container text-sm break-all mb-md"
+                id="walletFull"
+              >
+                —
+              </p>
+              <div class="flex items-center gap-md flex-wrap">
+                <div>
+                  <p
+                    class="font-label-sm text-on-primary-container opacity-70 text-xs uppercase tracking-wider"
+                  >
+                    Balance
+                  </p>
+                  <p
+                    class="font-h2 text-h2 text-on-primary-container sol-balance"
+                    id="solBalance"
+                  >
+                    — SOL
+                  </p>
+                </div>
+                <div>
+                  <p
+                    class="font-label-sm text-on-primary-container opacity-70 text-xs uppercase tracking-wider"
+                  >
+                    Network
+                  </p>
+                  <p class="font-bold text-on-primary-container">
+                    Solana Devnet
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <button
+                onclick="airdrop()"
+                class="bg-secondary text-white px-6 py-3 rounded-xl font-button hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2"
+              >
+                <span class="material-symbols-outlined">download</span> Get 2
+                SOL (Airdrop)
+              </button>
+              <button
+                onclick="refreshBalance()"
+                class="bg-white/10 text-on-primary-container px-6 py-3 rounded-xl font-button hover:bg-white/20 active:scale-95 transition-all flex items-center justify-center gap-2"
+              >
+                <span class="material-symbols-outlined">refresh</span> Refresh
+                Balance
+              </button>
+              <a
+                id="walletExplorerLink"
+                href="#"
+                target="_blank"
+                class="text-center font-label-sm text-on-primary-container opacity-70 hover:opacity-100 underline text-xs"
+                >View wallet on Solana Explorer →</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- My Participant Accounts -->
+        <div class="mb-xl">
+          <div class="flex items-center justify-between mb-md">
+            <h2 class="font-h2 text-h2 text-primary">My Missions</h2>
+            <a
+              href="missions.html"
+              class="font-label-sm text-secondary hover:underline"
+              >Browse all →</a
+            >
+          </div>
+
+          <div id="participantList">
+            <!-- Populated from sessionStorage -->
+          </div>
+
+          <div
+            id="noMissions"
+            class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-xl text-center"
+          >
+            <span
+              class="material-symbols-outlined text-[48px] text-on-surface-variant mb-sm block"
+              >inbox</span
+            >
+            <p class="font-h3 text-[20px] text-primary mb-sm">
+              No missions joined yet
+            </p>
+            <p class="font-body-md text-on-surface-variant mb-lg">
+              Head to the Missions page to join a challenge on-chain.
+            </p>
+            <a
+              href="missions.html"
+              class="bg-primary text-on-primary px-6 py-3 rounded-xl font-button inline-block"
+              >Browse Missions →</a
+            >
+          </div>
+        </div>
+
+        <!-- Quick actions -->
+        <div class="grid md:grid-cols-3 gap-md">
+          <a
+            href="missions.html"
+            class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm hover:shadow-md transition-all flex items-center gap-md"
+          >
+            <div
+              class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center"
+            >
+              <span class="material-symbols-outlined text-primary">target</span>
+            </div>
+            <div>
+              <p class="font-bold text-primary">Browse Missions</p>
+              <p class="font-label-sm text-on-surface-variant text-xs">
+                Find active challenges
+              </p>
+            </div>
+          </a>
+          <a
+            href="submit-proof.html"
+            class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm hover:shadow-md transition-all flex items-center gap-md"
+          >
+            <div
+              class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center"
+            >
+              <span class="material-symbols-outlined text-secondary"
+                >upload_file</span
+              >
+            </div>
+            <div>
+              <p class="font-bold text-primary">Submit Proof</p>
+              <p class="font-label-sm text-on-surface-variant text-xs">
+                Upload proof on-chain
+              </p>
+            </div>
+          </a>
+          <a
+            id="explorerWalletBtn"
+            href="#"
+            target="_blank"
+            class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm hover:shadow-md transition-all flex items-center gap-md"
+          >
+            <div
+              class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center"
+            >
+              <span class="material-symbols-outlined text-tertiary"
+                >open_in_new</span
+              >
+            </div>
+            <div>
+              <p class="font-bold text-primary">Solana Explorer</p>
+              <p class="font-label-sm text-on-surface-variant text-xs">
+                View all transactions
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer
+      class="bg-surface-container-highest py-lg border-t border-outline-variant/10"
+    >
+      <div
+        class="max-w-[1280px] mx-auto px-gutter flex justify-between items-center"
+      >
+        <div class="text-primary font-bold font-h3">Proof of Good</div>
+        <p class="text-on-surface-variant text-sm">
+          © 2024 Proof of Good Protocol
+        </p>
+      </div>
+    </footer>
+
+    <nav
+      class="lg:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-surface z-50 rounded-t-xl shadow-[0_-4px_12px_rgba(45,71,57,0.08)]"
+    >
+      <a
+        href="index.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">home</span
+        ><span class="font-label-sm text-xs">Home</span></a
+      >
+      <a
+        href="missions.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">target</span
+        ><span class="font-label-sm text-xs">Missions</span></a
+      >
+      <a
+        href="submit-proof.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">upload_file</span
+        ><span class="font-label-sm text-xs">Proof</span></a
+      >
+      <a
+        href="dashboard.html"
+        class="flex flex-col items-center bg-primary-container text-on-primary-container rounded-full px-4 py-1"
+        ><span class="material-symbols-outlined">person</span
+        ><span class="font-label-sm text-xs">Dashboard</span></a
+      >
+      <a
+        href="whats-next.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">rocket_launch</span
+        ><span class="font-label-sm text-xs">Roadmap</span></a
+      >
+    </nav>
+
+    <script src="solana.js"></script>
+    <script>
+      async function connectWallet() {
+        await window.POG.connectWallet(onConnected);
+      }
+
+      async function onConnected(address) {
+        document.getElementById("walletGate").classList.add("hidden");
+        document.getElementById("dashContent").classList.remove("hidden");
+        const short = address.slice(0, 4) + "..." + address.slice(-4);
+        document.getElementById("connectBtn").textContent = short;
+        document.getElementById("walletShort").textContent = short;
+        document.getElementById("walletFull").textContent = address;
+        const explorerUrl = `https://explorer.solana.com/address/${address}?cluster=devnet`;
+        document.getElementById("walletExplorerLink").href = explorerUrl;
+        document.getElementById("explorerWalletBtn").href = explorerUrl;
+        await refreshBalance();
+        loadParticipantAccounts();
+      }
+
+      async function refreshBalance() {
+        const bal = await window.POG.getBalance(window.POG.walletAddress);
+        const el = document.getElementById("solBalance");
+        el.textContent = bal + " SOL";
+        el.classList.add("balance-up");
+        setTimeout(() => el.classList.remove("balance-up"), 1000);
+      }
+
+      async function airdrop() {
+        await window.POG.airdrop();
+        setTimeout(refreshBalance, 2000);
+      }
+
+      function loadParticipantAccounts() {
+        const keys = Object.keys(sessionStorage).filter((k) =>
+          k.startsWith("participantPubkey_"),
+        );
+        const list = document.getElementById("participantList");
+        const noMissions = document.getElementById("noMissions");
+
+        if (keys.length === 0) {
+          noMissions.classList.remove("hidden");
+          return;
+        }
+        noMissions.classList.add("hidden");
+        list.innerHTML = "";
+
+        keys.forEach((key) => {
+          const challengePk = key.replace("participantPubkey_", "");
+          const participantPk = sessionStorage.getItem(key);
+          const div = document.createElement("div");
+          div.className =
+            "bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm mb-md";
+          div.innerHTML = `
+        <div class="flex items-center justify-between mb-sm">
+          <div class="flex items-center gap-sm">
+            <div class="w-10 h-10 rounded-xl bg-secondary-fixed flex items-center justify-center"><span class="material-symbols-outlined text-secondary">eco</span></div>
+            <div>
+              <p class="font-bold text-primary">Active Mission</p>
+              <p class="font-label-sm text-on-surface-variant text-xs">Challenge: <span class="font-mono">${challengePk.slice(0, 8)}...${challengePk.slice(-6)}</span></p>
+            </div>
+          </div>
+          <span class="bg-secondary-fixed text-on-secondary-container px-2 py-0.5 rounded-full font-label-sm text-xs">Joined</span>
+        </div>
+        <div class="bg-surface-container rounded-xl p-sm mb-sm">
+          <p class="font-label-sm text-xs text-on-surface-variant mb-xs">Your Participant Account</p>
+          <p class="font-mono text-xs text-primary break-all">${participantPk}</p>
+        </div>
+        <div class="flex gap-sm flex-wrap">
+          <a href="submit-proof.html" class="bg-primary text-on-primary px-4 py-2 rounded-xl font-label-sm hover:bg-primary-container transition-colors">Submit Proof →</a>
+          <a href="https://explorer.solana.com/address/${participantPk}?cluster=devnet" target="_blank" class="border border-outline-variant text-on-surface-variant px-4 py-2 rounded-xl font-label-sm hover:bg-surface-container transition-colors">View on Explorer →</a>
+        </div>`;
+          list.appendChild(div);
+        });
+      }
+
+      window.addEventListener("load", () =>
+        window.POG.autoConnect(onConnected),
+      );
+
+      // Auto-refresh balance every 15 seconds when connected
+      setInterval(() => {
+        if (window.POG.walletAddress) refreshBalance();
+      }, 15000);
+
+      function onGuestConnected(address) {
+        // Same as onConnected but triggers guest UI
+        onConnected(address);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1001 @@
+<!doctype html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Proof of Good | Company</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
+    <script src="https://bundle.run/buffer@6.0.3"></script>
+    <script>
+      window.Buffer = buffer.Buffer;
+    </script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              outline: "#727973",
+              "inverse-on-surface": "#f3f0eb",
+              "error-container": "#ffdad6",
+              "on-secondary-fixed": "#380d00",
+              "on-background": "#1c1c19",
+              "on-tertiary-fixed": "#131d1c",
+              "surface-variant": "#e5e2dd",
+              "on-surface": "#1c1c19",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#b0cdbb",
+              "tertiary-fixed-dim": "#bdc9c6",
+              "on-primary-fixed-variant": "#324c3e",
+              "surface-dim": "#dcdad5",
+              primary: "#173124",
+              background: "#fcf9f4",
+              "surface-container": "#f0ede8",
+              "on-secondary-container": "#762f12",
+              "on-secondary": "#ffffff",
+              "surface-bright": "#fcf9f4",
+              "outline-variant": "#c2c8c2",
+              "surface-container-low": "#f6f3ee",
+              "secondary-fixed-dim": "#ffb59b",
+              "on-tertiary-container": "#a5b1ae",
+              "on-tertiary": "#ffffff",
+              "surface-container-highest": "#e5e2dd",
+              "secondary-container": "#fe9974",
+              "tertiary-fixed": "#d9e5e2",
+              "on-tertiary-fixed-variant": "#3e4947",
+              "on-surface-variant": "#424844",
+              "primary-container": "#2d4739",
+              "secondary-fixed": "#ffdbcf",
+              "surface-container-high": "#ebe8e3",
+              "on-secondary-fixed-variant": "#783114",
+              "inverse-surface": "#31302d",
+              error: "#ba1a1a",
+              secondary: "#974729",
+              "on-primary": "#ffffff",
+              "on-primary-fixed": "#062014",
+              surface: "#fcf9f4",
+              "tertiary-container": "#394442",
+              tertiary: "#232e2c",
+              "surface-tint": "#496455",
+              "on-error-container": "#93000a",
+              "on-error": "#ffffff",
+              "on-primary-container": "#98b5a3",
+              "inverse-primary": "#b0cdbb",
+              "primary-fixed": "#ccead6",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              md: "24px",
+              lg: "48px",
+              sm: "12px",
+              xs: "4px",
+              xl: "80px",
+              unit: "8px",
+              margin: "32px",
+              gutter: "24px",
+            },
+            fontFamily: {
+              h3: ["Newsreader"],
+              h2: ["Newsreader"],
+              h1: ["Newsreader"],
+              button: ["Be Vietnam Pro"],
+              "label-sm": ["Be Vietnam Pro"],
+              "body-md": ["Be Vietnam Pro"],
+              "body-lg": ["Be Vietnam Pro"],
+            },
+            fontSize: {
+              h3: ["28px", { lineHeight: "1.3", fontWeight: "500" }],
+              h2: [
+                "36px",
+                {
+                  lineHeight: "1.2",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              h1: [
+                "48px",
+                {
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "600",
+                },
+              ],
+              button: ["16px", { lineHeight: "1.0", fontWeight: "600" }],
+              "label-sm": [
+                "14px",
+                {
+                  lineHeight: "1.4",
+                  letterSpacing: "0.02em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+              "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .grainy-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      #toast {
+        transition: opacity 0.3s ease;
+      }
+      #modal {
+        transition: opacity 0.2s ease;
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface font-body-md">
+    <div class="grainy-overlay"></div>
+
+    <!-- Toast -->
+    <div
+      id="toast"
+      class="fixed top-24 left-1/2 -translate-x-1/2 z-[9998] opacity-0 pointer-events-none"
+      style="transition: opacity 0.3s ease; min-width: 340px"
+    >
+      <div
+        class="bg-primary-container text-on-primary-container px-6 py-3 rounded-2xl font-label-sm shadow-lg"
+      >
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm" id="toast-icon"
+            >check_circle</span
+          >
+          <span id="toast-msg"></span>
+        </div>
+        <a
+          id="explorerLink"
+          href="#"
+          target="_blank"
+          class="hidden text-xs underline opacity-70 block mt-1"
+          >View on Solana Explorer →</a
+        >
+      </div>
+    </div>
+
+    <!-- Network Error Banner -->
+    <div
+      id="networkError"
+      class="hidden fixed top-[72px] left-0 w-full z-40 bg-error text-on-error px-gutter py-3 text-center font-label-sm"
+    >
+      ⚠️ <strong>Mainnet detected!</strong> Switch Phantom to Devnet: Settings →
+      Developer Settings → Change Network → Devnet
+    </div>
+
+    <!-- Create Challenge Modal -->
+    <div
+      id="modal"
+      class="fixed inset-0 z-[9990] opacity-0 pointer-events-none flex items-center justify-center p-gutter"
+    >
+      <div class="absolute inset-0 bg-black/40" onclick="closeModal()"></div>
+      <div
+        class="relative bg-surface-container-lowest rounded-2xl p-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto"
+      >
+        <div class="flex items-center justify-between mb-lg">
+          <h3 class="font-h3 text-h3 text-primary">Create New Challenge</h3>
+          <button
+            onclick="closeModal()"
+            class="p-xs text-on-surface-variant hover:text-primary"
+          >
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="space-y-md">
+          <div>
+            <label
+              class="block font-label-sm text-on-surface-variant mb-xs uppercase tracking-wider"
+              >Challenge Title <span class="text-error">*</span></label
+            >
+            <input
+              id="challengeTitle"
+              type="text"
+              maxlength="60"
+              placeholder="e.g. Clean Your Street"
+              class="w-full bg-surface-container border border-outline-variant rounded-xl px-md py-3 font-body-md focus:outline-none focus:border-primary transition-colors"
+            />
+            <p class="mt-xs font-label-sm text-xs text-on-surface-variant">
+              Max 60 characters (stored on-chain)
+            </p>
+          </div>
+          <div>
+            <label
+              class="block font-label-sm text-on-surface-variant mb-xs uppercase tracking-wider"
+              >Total Reward (SOL) <span class="text-error">*</span></label
+            >
+            <input
+              id="rewardAmount"
+              type="number"
+              min="0.001"
+              step="0.001"
+              placeholder="e.g. 1.0"
+              class="w-full bg-surface-container border border-outline-variant rounded-xl px-md py-3 font-body-md focus:outline-none focus:border-primary transition-colors"
+            />
+            <p class="mt-xs font-label-sm text-xs text-on-surface-variant">
+              This SOL will be transferred from your wallet to the mission pool
+              account
+            </p>
+          </div>
+          <div>
+            <label
+              class="block font-label-sm text-on-surface-variant mb-xs uppercase tracking-wider"
+              >Max Participants <span class="text-error">*</span></label
+            >
+            <input
+              id="maxParticipants"
+              type="number"
+              min="1"
+              max="255"
+              placeholder="e.g. 5"
+              class="w-full bg-surface-container border border-outline-variant rounded-xl px-md py-3 font-body-md focus:outline-none focus:border-primary transition-colors"
+            />
+            <p class="mt-xs font-label-sm text-xs text-on-surface-variant">
+              Each participant earns: Total ÷ Max Participants SOL
+            </p>
+          </div>
+          <div
+            id="rewardPreview"
+            class="hidden bg-primary-fixed/30 border border-primary/10 rounded-xl p-md"
+          >
+            <p class="font-label-sm text-primary text-sm">
+              Each participant earns: <strong id="perPersonSol">— SOL</strong>
+            </p>
+          </div>
+          <div
+            class="bg-secondary-fixed/30 border border-secondary/10 rounded-xl p-sm flex gap-sm"
+          >
+            <span
+              class="material-symbols-outlined text-secondary mt-0.5 shrink-0 text-sm"
+              >info</span
+            >
+            <p class="font-label-sm text-xs text-on-surface-variant">
+              The challenge account is created on-chain, then funded from your
+              wallet. Make sure you have enough devnet SOL. Use the Airdrop
+              button if needed.
+            </p>
+          </div>
+        </div>
+        <button
+          onclick="createChallenge()"
+          id="createBtn"
+          class="w-full mt-lg bg-primary text-on-primary py-4 rounded-xl font-button hover:bg-primary-container transition-colors active:scale-95 flex items-center justify-center gap-2"
+        >
+          <span class="material-symbols-outlined">add_circle</span> Deploy
+          Challenge On-Chain
+        </button>
+      </div>
+    </div>
+
+    <!-- Approve Modal -->
+    <div
+      id="approveModal"
+      class="fixed inset-0 z-[9990] opacity-0 pointer-events-none flex items-center justify-center p-gutter"
+    >
+      <div
+        class="absolute inset-0 bg-black/40"
+        onclick="closeApproveModal()"
+      ></div>
+      <div
+        class="relative bg-surface-container-lowest rounded-2xl p-lg shadow-xl w-full max-w-lg"
+      >
+        <div class="flex items-center justify-between mb-lg">
+          <h3 class="font-h3 text-h3 text-primary">Approve & Distribute SOL</h3>
+          <button
+            onclick="closeApproveModal()"
+            class="p-xs text-on-surface-variant hover:text-primary"
+          >
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="space-y-md mb-lg">
+          <div>
+            <label
+              class="block font-label-sm text-on-surface-variant mb-xs uppercase tracking-wider"
+              >Challenge Account <span class="text-error">*</span></label
+            >
+            <input
+              id="approveChallengeKey"
+              type="text"
+              placeholder="Challenge account pubkey"
+              class="w-full bg-surface-container border border-outline-variant rounded-xl px-md py-3 font-body-md font-mono text-sm focus:outline-none focus:border-primary transition-colors"
+            />
+          </div>
+          <div>
+            <label
+              class="block font-label-sm text-on-surface-variant mb-xs uppercase tracking-wider"
+              >Participant Account <span class="text-error">*</span></label
+            >
+            <input
+              id="approveParticipantKey"
+              type="text"
+              placeholder="Participant account pubkey"
+              class="w-full bg-surface-container border border-outline-variant rounded-xl px-md py-3 font-body-md font-mono text-sm focus:outline-none focus:border-primary transition-colors"
+            />
+          </div>
+          <div>
+            <label
+              class="block font-label-sm text-on-surface-variant mb-xs uppercase tracking-wider"
+              >User Wallet <span class="text-error">*</span></label
+            >
+            <input
+              id="approveUserKey"
+              type="text"
+              placeholder="User's wallet address (to receive SOL)"
+              class="w-full bg-surface-container border border-outline-variant rounded-xl px-md py-3 font-body-md font-mono text-sm focus:outline-none focus:border-primary transition-colors"
+            />
+          </div>
+          <div
+            class="bg-primary-fixed/30 border border-primary/10 rounded-xl p-sm flex gap-sm"
+          >
+            <span
+              class="material-symbols-outlined text-primary mt-0.5 shrink-0 text-sm"
+              >info</span
+            >
+            <p class="font-label-sm text-xs text-on-surface-variant">
+              SOL will transfer from the challenge mission pool → user wallet
+              automatically. Both balances will update on Solana Explorer
+              instantly.
+            </p>
+          </div>
+        </div>
+        <button
+          onclick="approveAndDistribute()"
+          id="approveBtn"
+          class="w-full bg-primary text-on-primary py-4 rounded-xl font-button hover:bg-primary-container transition-colors active:scale-95 flex items-center justify-center gap-2"
+        >
+          <span class="material-symbols-outlined">payments</span> Approve & Send
+          SOL
+        </button>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full bg-surface-container-low z-50 shadow-sm">
+      <div
+        class="flex justify-between items-center px-gutter py-4 max-w-[1280px] mx-auto"
+      >
+        <a href="index.html" class="font-h2 text-h2 font-semibold text-primary"
+          >Proof of Good</a
+        >
+        <nav class="hidden md:flex items-center gap-lg">
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="index.html"
+            >Home</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="missions.html"
+            >Missions</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="dashboard.html"
+            >Dashboard</a
+          >
+          <a
+            class="text-primary font-bold border-b-2 border-primary font-label-sm"
+            href="company.html"
+            >Company</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="whats-next.html"
+            >What's Next</a
+          >
+          <button
+            id="connectBtn"
+            onclick="connectWallet()"
+            class="bg-primary text-on-primary px-6 py-3 rounded-full font-button active:scale-95 transition-transform"
+          >
+            Connect Wallet
+          </button>
+        </nav>
+        <button class="p-2 text-primary md:hidden">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="pt-[80px] pb-32">
+      <div class="max-w-[1280px] mx-auto px-gutter py-xl">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between mb-xl gap-md"
+        >
+          <div>
+            <span
+              class="inline-block px-4 py-1 rounded-full bg-secondary-fixed text-on-secondary-container font-label-sm mb-md"
+              >Company Portal</span
+            >
+            <h1 class="font-h1 text-h1 text-primary mb-xs">
+              Company Dashboard
+            </h1>
+            <p class="font-body-lg text-on-surface-variant">
+              Deploy challenges on-chain, approve proof submissions, distribute
+              SOL rewards.
+            </p>
+          </div>
+          <div class="flex gap-sm flex-wrap">
+            <button
+              onclick="airdrop()"
+              class="border-2 border-primary text-primary px-6 py-3 rounded-xl font-button hover:bg-primary-fixed transition-colors active:scale-95 flex items-center gap-2"
+            >
+              <span class="material-symbols-outlined">download</span> Airdrop
+              SOL
+            </button>
+            <button
+              onclick="openModal()"
+              class="bg-primary text-on-primary px-6 py-3 rounded-xl font-button hover:bg-primary-container transition-colors active:scale-95 flex items-center gap-2"
+            >
+              <span class="material-symbols-outlined">add</span> New Challenge
+            </button>
+          </div>
+        </div>
+
+        <!-- Company wallet info bar -->
+        <div
+          id="companyWalletBar"
+          class="hidden bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm mb-xl"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <p
+                class="font-label-sm text-on-surface-variant text-xs uppercase tracking-wider mb-xs"
+              >
+                Company Wallet
+              </p>
+              <p
+                class="font-mono text-primary text-sm"
+                id="companyWalletDisplay"
+              >
+                —
+              </p>
+            </div>
+            <div class="flex items-center gap-lg">
+              <div>
+                <p
+                  class="font-label-sm text-on-surface-variant text-xs uppercase tracking-wider mb-xs"
+                >
+                  Balance
+                </p>
+                <p class="font-bold text-primary text-lg" id="companyBalance">
+                  — SOL
+                </p>
+              </div>
+              <div>
+                <p
+                  class="font-label-sm text-on-surface-variant text-xs uppercase tracking-wider mb-xs"
+                >
+                  Network
+                </p>
+                <p class="font-bold text-primary">Devnet ✓</p>
+              </div>
+              <button
+                onclick="refreshCompanyBalance()"
+                class="text-on-surface-variant hover:text-primary transition-colors"
+              >
+                <span class="material-symbols-outlined">refresh</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Created challenges (from sessionStorage) -->
+        <div class="mb-xl">
+          <div class="flex items-center justify-between mb-md">
+            <h2 class="font-h2 text-h2 text-primary">Your Challenges</h2>
+            <button
+              onclick="loadCreatedChallenges()"
+              class="font-label-sm text-secondary hover:underline flex items-center gap-xs"
+            >
+              <span class="material-symbols-outlined text-sm">refresh</span>
+              Refresh
+            </button>
+          </div>
+          <div id="challengeList">
+            <div
+              class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-xl text-center"
+            >
+              <span
+                class="material-symbols-outlined text-[48px] text-on-surface-variant mb-sm block"
+                >add_circle</span
+              >
+              <p class="font-h3 text-[20px] text-primary mb-sm">
+                No challenges yet
+              </p>
+              <p class="font-body-md text-on-surface-variant mb-lg">
+                Create your first on-chain challenge to get started.
+              </p>
+              <button
+                onclick="openModal()"
+                class="bg-primary text-on-primary px-6 py-3 rounded-xl font-button"
+              >
+                Create Challenge →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Approve section -->
+        <div>
+          <h2 class="font-h2 text-h2 text-primary mb-md">
+            Approve Proof & Distribute SOL
+          </h2>
+          <div
+            class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-lg shadow-sm"
+          >
+            <p class="font-body-md text-on-surface-variant mb-lg">
+              When a user submits proof, enter their account details below to
+              verify and release their SOL reward. The funds will transfer
+              directly from the mission pool to their wallet.
+            </p>
+            <div class="grid md:grid-cols-2 gap-md mb-md">
+              <div>
+                <label
+                  class="block font-label-sm text-on-surface-variant mb-xs uppercase tracking-wider"
+                  >Challenge Account</label
+                >
+                <input
+                  id="quickChallengeKey"
+                  type="text"
+                  placeholder="Challenge pubkey"
+                  class="w-full bg-surface-container border border-outline-variant rounded-xl px-md py-3 font-body-md font-mono text-sm focus:outline-none focus:border-primary transition-colors"
+                />
+              </div>
+              <div>
+                <label
+                  class="block font-label-sm text-on-surface-variant mb-xs uppercase tracking-wider"
+                  >Participant Account</label
+                >
+                <input
+                  id="quickParticipantKey"
+                  type="text"
+                  placeholder="Participant pubkey"
+                  class="w-full bg-surface-container border border-outline-variant rounded-xl px-md py-3 font-body-md font-mono text-sm focus:outline-none focus:border-primary transition-colors"
+                />
+              </div>
+            </div>
+            <div class="mb-lg">
+              <label
+                class="block font-label-sm text-on-surface-variant mb-xs uppercase tracking-wider"
+                >User Wallet (receives SOL)</label
+              >
+              <input
+                id="quickUserKey"
+                type="text"
+                placeholder="User's wallet address"
+                class="w-full bg-surface-container border border-outline-variant rounded-xl px-md py-3 font-body-md font-mono text-sm focus:outline-none focus:border-primary transition-colors"
+              />
+            </div>
+            <button
+              onclick="quickApprove()"
+              id="quickApproveBtn"
+              class="bg-primary text-on-primary px-8 py-4 rounded-xl font-button hover:bg-primary-container transition-colors active:scale-95 flex items-center gap-2"
+            >
+              <span class="material-symbols-outlined">payments</span> Approve &
+              Distribute SOL On-Chain
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer
+      class="bg-surface-container-highest py-lg border-t border-outline-variant/10"
+    >
+      <div
+        class="max-w-[1280px] mx-auto px-gutter flex justify-between items-center"
+      >
+        <div class="text-primary font-bold font-h3">Proof of Good</div>
+        <p class="text-on-surface-variant text-sm">
+          © 2024 Proof of Good Protocol
+        </p>
+      </div>
+    </footer>
+
+    <nav
+      class="lg:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-surface z-50 rounded-t-xl shadow-[0_-4px_12px_rgba(45,71,57,0.08)]"
+    >
+      <a
+        href="index.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">home</span
+        ><span class="font-label-sm text-xs">Home</span></a
+      >
+      <a
+        href="missions.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">target</span
+        ><span class="font-label-sm text-xs">Missions</span></a
+      >
+      <a
+        href="submit-proof.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">upload_file</span
+        ><span class="font-label-sm text-xs">Proof</span></a
+      >
+      <a
+        href="company.html"
+        class="flex flex-col items-center bg-primary-container text-on-primary-container rounded-full px-4 py-1"
+        ><span class="material-symbols-outlined">business</span
+        ><span class="font-label-sm text-xs">Company</span></a
+      >
+      <a
+        href="whats-next.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">rocket_launch</span
+        ><span class="font-label-sm text-xs">Roadmap</span></a
+      >
+    </nav>
+
+    <script src="solana.js"></script>
+    <script>
+      const PROGRAM_ID_PK = new solanaWeb3.PublicKey(
+        "EDjzi1LUdi5FkQSaSYr6D1sxCzVAu84aoYTaCdtkokgG",
+      );
+
+      async function connectWallet() {
+        await window.POG.connectWallet((address) => {
+          const short = address.slice(0, 4) + "..." + address.slice(-4);
+          document.getElementById("connectBtn").textContent = short;
+          document
+            .getElementById("companyWalletBar")
+            .classList.remove("hidden");
+          document.getElementById("companyWalletDisplay").textContent = address;
+          refreshCompanyBalance();
+          loadCreatedChallenges();
+        });
+      }
+
+      async function refreshCompanyBalance() {
+        if (!window.POG.walletAddress) return;
+        const bal = await window.POG.getBalance(window.POG.walletAddress);
+        document.getElementById("companyBalance").textContent = bal + " SOL";
+      }
+
+      async function airdrop() {
+        await window.POG.airdrop();
+        setTimeout(refreshCompanyBalance, 2000);
+      }
+
+      function openModal() {
+        if (!window.POG.walletAddress) {
+          showToast("Connect your wallet first!", "wallet");
+          return;
+        }
+        document.getElementById("modal").style.opacity = "1";
+        document.getElementById("modal").style.pointerEvents = "auto";
+      }
+      function closeModal() {
+        document.getElementById("modal").style.opacity = "0";
+        document.getElementById("modal").style.pointerEvents = "none";
+      }
+
+      // Live reward preview
+      document.addEventListener("DOMContentLoaded", () => {
+        ["rewardAmount", "maxParticipants"].forEach((id) => {
+          document
+            .getElementById(id)
+            ?.addEventListener("input", updateRewardPreview);
+        });
+      });
+      function updateRewardPreview() {
+        const r = parseFloat(
+          document.getElementById("rewardAmount")?.value || 0,
+        );
+        const m = parseInt(
+          document.getElementById("maxParticipants")?.value || 0,
+        );
+        const preview = document.getElementById("rewardPreview");
+        const perPerson = document.getElementById("perPersonSol");
+        if (r > 0 && m > 0) {
+          preview?.classList.remove("hidden");
+          if (perPerson) perPerson.textContent = (r / m).toFixed(4) + " SOL";
+        } else {
+          preview?.classList.add("hidden");
+        }
+      }
+
+      async function createChallenge() {
+        const title = document.getElementById("challengeTitle").value.trim();
+        const rewardSol = parseFloat(
+          document.getElementById("rewardAmount").value,
+        );
+        const maxP = parseInt(document.getElementById("maxParticipants").value);
+        if (!title) {
+          showToast("Enter a challenge title.", "error");
+          return;
+        }
+        if (!rewardSol || rewardSol <= 0) {
+          showToast("Enter a valid reward amount.", "error");
+          return;
+        }
+        if (!maxP || maxP < 1 || maxP > 255) {
+          showToast("Max participants must be 1–255.", "error");
+          return;
+        }
+
+        const btn = document.getElementById("createBtn");
+        btn.innerHTML = `<span class="material-symbols-outlined">autorenew</span> Deploying...`;
+        btn.disabled = true;
+
+        try {
+          const conn = window.POG.connection;
+          const companyPk = new solanaWeb3.PublicKey(window.POG.walletAddress);
+          const challengeKp = solanaWeb3.Keypair.generate();
+          const rewardLamports = BigInt(
+            Math.round(rewardSol * solanaWeb3.LAMPORTS_PER_SOL),
+          );
+
+          // Build createChallenge instruction
+          // Discriminator sha256("global:create_challenge")[0:8]
+          const discriminator = Buffer.from([170, 244, 47, 1, 1, 15, 173, 239]);
+          const titleBytes = Buffer.from(title, "utf8");
+          const titleLen = Buffer.alloc(4);
+          titleLen.writeUInt32LE(titleBytes.length, 0);
+          const rewardBuf = Buffer.alloc(8);
+          rewardBuf.writeBigUInt64LE(rewardLamports, 0);
+          const maxPBuf = Buffer.from([maxP]);
+          const data = Buffer.concat([
+            discriminator,
+            titleLen,
+            titleBytes,
+            rewardBuf,
+            maxPBuf,
+          ]);
+
+          const keys = [
+            { pubkey: challengeKp.publicKey, isSigner: true, isWritable: true },
+            { pubkey: companyPk, isSigner: true, isWritable: true },
+            {
+              pubkey: solanaWeb3.SystemProgram.programId,
+              isSigner: false,
+              isWritable: false,
+            },
+          ];
+
+          const instruction = new solanaWeb3.TransactionInstruction({
+            keys,
+            programId: PROGRAM_ID_PK,
+            data,
+          });
+          const tx = new solanaWeb3.Transaction().add(instruction);
+          const { blockhash } = await conn.getLatestBlockhash();
+          tx.recentBlockhash = blockhash;
+          tx.feePayer = companyPk;
+          tx.partialSign(challengeKp);
+
+          const signedTx = await window.solana.signTransaction(tx);
+          const sig = await conn.sendRawTransaction(signedTx.serialize());
+          await conn.confirmTransaction(sig, "confirmed");
+
+          // Fund the challenge account with the reward SOL
+          showToast("Challenge created! Funding mission pool...", "payments");
+          const fundSig = await window.POG.fundChallenge(
+            challengeKp.publicKey,
+            Number(rewardLamports),
+          );
+
+          // Save to sessionStorage for demo
+          const challenges = JSON.parse(
+            sessionStorage.getItem("createdChallenges") || "[]",
+          );
+          challenges.push({
+            pubkey: challengeKp.publicKey.toString(),
+            title,
+            rewardSol,
+            maxP,
+            sig,
+            fundSig,
+            createdAt: Date.now(),
+          });
+          sessionStorage.setItem(
+            "createdChallenges",
+            JSON.stringify(challenges),
+          );
+
+          closeModal();
+          btn.innerHTML = `<span class="material-symbols-outlined">add_circle</span> Deploy Challenge On-Chain`;
+          btn.disabled = false;
+          showToast(`"${title}" deployed & funded on-chain!`, "check_circle");
+          showExplorerLink(sig);
+          loadCreatedChallenges();
+          refreshCompanyBalance();
+        } catch (e) {
+          btn.innerHTML = `<span class="material-symbols-outlined">add_circle</span> Deploy Challenge On-Chain`;
+          btn.disabled = false;
+          showToast("Error: " + (e.message || "Transaction failed"), "error");
+        }
+      }
+
+      function loadCreatedChallenges() {
+        const challenges = JSON.parse(
+          sessionStorage.getItem("createdChallenges") || "[]",
+        );
+        const list = document.getElementById("challengeList");
+        if (challenges.length === 0) {
+          list.innerHTML = `<div class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-xl text-center"><span class="material-symbols-outlined text-[48px] text-on-surface-variant mb-sm block">add_circle</span><p class="font-h3 text-[20px] text-primary mb-sm">No challenges yet</p><p class="font-body-md text-on-surface-variant mb-lg">Create your first on-chain challenge to get started.</p><button onclick="openModal()" class="bg-primary text-on-primary px-6 py-3 rounded-xl font-button">Create Challenge →</button></div>`;
+          return;
+        }
+        list.innerHTML = "";
+        challenges.forEach((c) => {
+          const div = document.createElement("div");
+          div.className =
+            "bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm mb-md";
+          div.innerHTML = `
+        <div class="flex items-start justify-between mb-md">
+          <div>
+            <h4 class="font-bold text-primary text-lg">${c.title}</h4>
+            <p class="font-label-sm text-on-surface-variant text-xs mt-xs">Created ${new Date(c.createdAt).toLocaleString()}</p>
+          </div>
+          <span class="bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full font-label-sm text-xs">Active</span>
+        </div>
+        <div class="grid grid-cols-3 gap-sm mb-md text-center">
+          <div class="bg-surface-container rounded-xl p-sm"><p class="font-label-sm text-xs text-on-surface-variant">Total Reward</p><p class="font-bold text-primary">${c.rewardSol} SOL</p></div>
+          <div class="bg-surface-container rounded-xl p-sm"><p class="font-label-sm text-xs text-on-surface-variant">Per Person</p><p class="font-bold text-primary">${(c.rewardSol / c.maxP).toFixed(4)} SOL</p></div>
+          <div class="bg-surface-container rounded-xl p-sm"><p class="font-label-sm text-xs text-on-surface-variant">Max Participants</p><p class="font-bold text-primary">${c.maxP}</p></div>
+        </div>
+        <div class="bg-surface-container rounded-xl p-sm mb-md">
+          <p class="font-label-sm text-xs text-on-surface-variant mb-xs">Challenge Account (share with participants)</p>
+          <p class="font-mono text-xs text-primary break-all">${c.pubkey}</p>
+        </div>
+        <div class="flex gap-sm flex-wrap">
+          <a href="https://explorer.solana.com/address/${c.pubkey}?cluster=devnet" target="_blank" class="border border-outline-variant text-on-surface-variant px-3 py-2 rounded-xl font-label-sm text-xs hover:bg-surface-container transition-colors flex items-center gap-1"><span class="material-symbols-outlined text-xs">open_in_new</span> View Mission Pool</a>
+          <a href="https://explorer.solana.com/tx/${c.sig}?cluster=devnet" target="_blank" class="border border-outline-variant text-on-surface-variant px-3 py-2 rounded-xl font-label-sm text-xs hover:bg-surface-container transition-colors flex items-center gap-1"><span class="material-symbols-outlined text-xs">receipt_long</span> Creation Tx</a>
+          <button onclick="prefillApprove('${c.pubkey}')" class="bg-secondary text-white px-3 py-2 rounded-xl font-label-sm text-xs hover:opacity-90 transition-opacity flex items-center gap-1"><span class="material-symbols-outlined text-xs">payments</span> Approve Proof</button>
+        </div>`;
+          list.appendChild(div);
+        });
+      }
+
+      function prefillApprove(challengePubkey) {
+        document.getElementById("quickChallengeKey").value = challengePubkey;
+        document
+          .getElementById("quickChallengeKey")
+          .scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast(
+          "Challenge key filled. Enter participant and user details.",
+          "info",
+        );
+      }
+
+      async function quickApprove() {
+        const challengeStr = document
+          .getElementById("quickChallengeKey")
+          .value.trim();
+        const participantStr = document
+          .getElementById("quickParticipantKey")
+          .value.trim();
+        const userStr = document.getElementById("quickUserKey").value.trim();
+        if (!challengeStr || !participantStr || !userStr) {
+          showToast("Fill in all three fields.", "error");
+          return;
+        }
+        if (!window.POG.walletAddress) {
+          showToast("Connect your wallet first!", "wallet");
+          return;
+        }
+
+        const btn = document.getElementById("quickApproveBtn");
+        btn.innerHTML = `<span class="material-symbols-outlined">autorenew</span> Processing on-chain...`;
+        btn.disabled = true;
+
+        try {
+          const conn = window.POG.connection;
+          const companyPk = new solanaWeb3.PublicKey(window.POG.walletAddress);
+          const challengePk = new solanaWeb3.PublicKey(challengeStr);
+          const participantPk = new solanaWeb3.PublicKey(participantStr);
+          const userPk = new solanaWeb3.PublicKey(userStr);
+
+          // Build approveAndDistribute instruction
+          // Discriminator sha256("global:approve_and_distribute")[0:8]
+          const discriminator = Buffer.from([
+            229, 221, 79, 17, 79, 184, 32, 252,
+          ]);
+
+          const keys = [
+            { pubkey: challengePk, isSigner: false, isWritable: true },
+            { pubkey: participantPk, isSigner: false, isWritable: true },
+            { pubkey: userPk, isSigner: false, isWritable: true },
+            { pubkey: companyPk, isSigner: true, isWritable: false },
+            {
+              pubkey: solanaWeb3.SystemProgram.programId,
+              isSigner: false,
+              isWritable: false,
+            },
+          ];
+
+          const instruction = new solanaWeb3.TransactionInstruction({
+            keys,
+            programId: PROGRAM_ID_PK,
+            data: discriminator,
+          });
+          const tx = new solanaWeb3.Transaction().add(instruction);
+          const { blockhash } = await conn.getLatestBlockhash();
+          tx.recentBlockhash = blockhash;
+          tx.feePayer = companyPk;
+
+          const signedTx = await window.solana.signTransaction(tx);
+          const sig = await conn.sendRawTransaction(signedTx.serialize());
+          await conn.confirmTransaction(sig, "confirmed");
+
+          btn.innerHTML = `<span class="material-symbols-outlined">check_circle</span> SOL Distributed On-Chain!`;
+          btn.classList.replace("bg-primary", "bg-primary-fixed");
+          btn.classList.replace("text-on-primary", "text-on-primary-fixed");
+          showToast(
+            "SOL distributed to user wallet! Transaction confirmed.",
+            "check_circle",
+          );
+          showExplorerLink(sig);
+          refreshCompanyBalance();
+
+          setTimeout(() => {
+            btn.innerHTML = `<span class="material-symbols-outlined">payments</span> Approve & Distribute SOL On-Chain`;
+            btn.classList.replace("bg-primary-fixed", "bg-primary");
+            btn.classList.replace("text-on-primary-fixed", "text-on-primary");
+            btn.disabled = false;
+          }, 5000);
+        } catch (e) {
+          btn.innerHTML = `<span class="material-symbols-outlined">payments</span> Approve & Distribute SOL On-Chain`;
+          btn.disabled = false;
+          showToast("Error: " + (e.message || "Transaction failed"), "error");
+        }
+      }
+
+      window.addEventListener("load", async () => {
+        await window.POG.autoConnect((address) => {
+          const short = address.slice(0, 4) + "..." + address.slice(-4);
+          document.getElementById("connectBtn").textContent = short;
+          document
+            .getElementById("companyWalletBar")
+            .classList.remove("hidden");
+          document.getElementById("companyWalletDisplay").textContent = address;
+          refreshCompanyBalance();
+          loadCreatedChallenges();
+        });
+        document
+          .getElementById("rewardAmount")
+          ?.addEventListener("input", updateRewardPreview);
+        document
+          .getElementById("maxParticipants")
+          ?.addEventListener("input", updateRewardPreview);
+      });
+
+      setInterval(() => {
+        if (window.POG.walletAddress) refreshCompanyBalance();
+      }, 15000);
+    </script>
+  </body>
+</html>

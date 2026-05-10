@@ -1,0 +1,493 @@
+<!doctype html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Proof of Good</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
+    <script src="https://bundle.run/buffer@6.0.3"></script>
+    <script>
+      window.Buffer = buffer.Buffer;
+    </script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              outline: "#727973",
+              "inverse-on-surface": "#f3f0eb",
+              "error-container": "#ffdad6",
+              "on-secondary-fixed": "#380d00",
+              "on-background": "#1c1c19",
+              "on-tertiary-fixed": "#131d1c",
+              "surface-variant": "#e5e2dd",
+              "on-surface": "#1c1c19",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#b0cdbb",
+              "tertiary-fixed-dim": "#bdc9c6",
+              "on-primary-fixed-variant": "#324c3e",
+              "surface-dim": "#dcdad5",
+              primary: "#173124",
+              background: "#fcf9f4",
+              "surface-container": "#f0ede8",
+              "on-secondary-container": "#762f12",
+              "on-secondary": "#ffffff",
+              "surface-bright": "#fcf9f4",
+              "outline-variant": "#c2c8c2",
+              "surface-container-low": "#f6f3ee",
+              "secondary-fixed-dim": "#ffb59b",
+              "on-tertiary-container": "#a5b1ae",
+              "on-tertiary": "#ffffff",
+              "surface-container-highest": "#e5e2dd",
+              "secondary-container": "#fe9974",
+              "tertiary-fixed": "#d9e5e2",
+              "on-tertiary-fixed-variant": "#3e4947",
+              "on-surface-variant": "#424844",
+              "primary-container": "#2d4739",
+              "secondary-fixed": "#ffdbcf",
+              "surface-container-high": "#ebe8e3",
+              "on-secondary-fixed-variant": "#783114",
+              "inverse-surface": "#31302d",
+              error: "#ba1a1a",
+              secondary: "#974729",
+              "on-primary": "#ffffff",
+              "on-primary-fixed": "#062014",
+              surface: "#fcf9f4",
+              "tertiary-container": "#394442",
+              tertiary: "#232e2c",
+              "surface-tint": "#496455",
+              "on-error-container": "#93000a",
+              "on-error": "#ffffff",
+              "on-primary-container": "#98b5a3",
+              "inverse-primary": "#b0cdbb",
+              "primary-fixed": "#ccead6",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              md: "24px",
+              lg: "48px",
+              sm: "12px",
+              xs: "4px",
+              xl: "80px",
+              unit: "8px",
+              margin: "32px",
+              gutter: "24px",
+            },
+            fontFamily: {
+              h3: ["Newsreader"],
+              h2: ["Newsreader"],
+              h1: ["Newsreader"],
+              button: ["Be Vietnam Pro"],
+              "label-sm": ["Be Vietnam Pro"],
+              "body-md": ["Be Vietnam Pro"],
+              "body-lg": ["Be Vietnam Pro"],
+            },
+            fontSize: {
+              h3: ["28px", { lineHeight: "1.3", fontWeight: "500" }],
+              h2: [
+                "36px",
+                {
+                  lineHeight: "1.2",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              h1: [
+                "48px",
+                {
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "600",
+                },
+              ],
+              button: ["16px", { lineHeight: "1.0", fontWeight: "600" }],
+              "label-sm": [
+                "14px",
+                {
+                  lineHeight: "1.4",
+                  letterSpacing: "0.02em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+              "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .grainy-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      #toast {
+        transition: opacity 0.3s ease;
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface font-body-md">
+    <div class="grainy-overlay"></div>
+
+    <!-- Guest Banner -->
+    <div
+      id="guestBanner"
+      class="hidden fixed top-[72px] left-0 w-full z-40 bg-secondary-fixed text-on-secondary-container px-gutter py-3 text-center font-label-sm"
+    >
+      👁 <strong>Judge / Guest Mode</strong> — You are viewing a read-only demo
+      wallet. Connect your own Phantom wallet to interact.
+    </div>
+
+    <!-- Toast -->
+    <div
+      id="toast"
+      class="fixed top-24 left-1/2 -translate-x-1/2 z-[9998] opacity-0 pointer-events-none"
+      style="transition: opacity 0.3s ease"
+    >
+      <div
+        class="bg-primary-container text-on-primary-container px-6 py-3 rounded-full font-label-sm shadow-lg flex items-center gap-2"
+      >
+        <span class="material-symbols-outlined text-sm" id="toast-icon"
+          >check_circle</span
+        >
+        <span id="toast-msg"></span>
+      </div>
+    </div>
+
+    <!-- Network Error Banner -->
+    <div
+      id="networkError"
+      class="hidden fixed top-[72px] left-0 w-full z-40 bg-error text-on-error px-gutter py-3 text-center font-label-sm"
+    >
+      ⚠️ <strong>Mainnet detected!</strong> This app runs on Devnet only. Open
+      Phantom → Settings → Developer Settings → Change Network → Devnet, then
+      reconnect.
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full bg-surface-container-low z-50 shadow-sm">
+      <div
+        class="flex justify-between items-center px-gutter py-4 max-w-[1280px] mx-auto"
+      >
+        <a href="index.html" class="font-h2 text-h2 font-semibold text-primary"
+          >Proof of Good</a
+        >
+        <nav class="hidden md:flex items-center gap-lg">
+          <a
+            class="text-primary font-bold border-b-2 border-primary font-label-sm"
+            href="index.html"
+            >Home</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="missions.html"
+            >Missions</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="dashboard.html"
+            >Dashboard</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="company.html"
+            >Company</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="whats-next.html"
+            >What's Next</a
+          >
+          <button
+            id="connectBtn"
+            onclick="connectWallet()"
+            class="bg-primary text-on-primary px-6 py-3 rounded-full font-button active:scale-95 transition-transform"
+          >
+            Connect Wallet
+          </button>
+          <button
+            onclick="window.POG.connectAsGuest('user', onGuestConnected)"
+            class="border-2 border-primary text-primary px-4 py-2 rounded-full font-button text-sm active:scale-95 transition-transform"
+          >
+            👁 Judge View
+          </button>
+        </nav>
+        <button class="p-2 text-primary md:hidden">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="pt-[80px]">
+      <section class="relative min-h-[80vh] flex items-center overflow-hidden">
+        <div
+          class="max-w-[1280px] mx-auto px-gutter grid lg:grid-cols-2 gap-xl items-center py-xl"
+        >
+          <div class="z-10">
+            <span
+              class="inline-block px-4 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm mb-md"
+              >SocialFi for a Better Planet</span
+            >
+            <h1 class="font-h1 text-h1 text-primary mb-md leading-[1.1]">
+              Your Good Deeds,<br /><span class="text-secondary italic"
+                >On-Chain.</span
+              >
+            </h1>
+            <p class="font-body-lg text-on-surface-variant mb-lg max-w-lg">
+              Proof of Good turns real-world environmental and social impact
+              into verifiable on-chain actions. Rewards distributed
+              automatically in SOL.
+            </p>
+            <div class="flex flex-wrap gap-md">
+              <button
+                onclick="connectWallet()"
+                class="bg-primary text-on-primary px-8 py-4 rounded-full font-button text-lg shadow-sm hover:bg-primary-container transition-colors active:scale-95 flex items-center gap-2"
+              >
+                Connect Wallet
+                <span class="material-symbols-outlined"
+                  >account_balance_wallet</span
+                >
+              </button>
+              <a
+                href="missions.html"
+                class="border-2 border-primary text-primary px-8 py-4 rounded-full font-button text-lg hover:bg-primary-fixed transition-colors active:scale-95"
+                >View Missions</a
+              >
+            </div>
+            <p class="mt-md font-label-sm text-error">
+              ⚠️ Devnet only — do not connect a Mainnet wallet
+            </p>
+          </div>
+          <div class="hidden lg:block">
+            <div
+              class="bg-primary-container rounded-3xl p-lg min-h-[380px] flex flex-col items-center justify-center text-center text-on-primary-container"
+            >
+              <span class="material-symbols-outlined text-[100px] opacity-50"
+                >eco</span
+              >
+              <p class="font-h3 text-h3 mt-md">Live on Solana Devnet</p>
+              <p class="font-body-md opacity-70 mt-sm">
+                Real transactions. Real impact. On-chain.
+              </p>
+              <div class="mt-lg bg-white/10 rounded-xl p-md w-full">
+                <p class="font-label-sm opacity-60 mb-xs text-xs">
+                  DEPLOYED PROGRAM
+                </p>
+                <p class="font-label-sm text-xs break-all opacity-80">
+                  EDjzi1LUdi5FkQSaSYr6D1sxCzVAu84aoYTaCdtkokgG
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-xl bg-surface-container-low">
+        <div class="max-w-[1280px] mx-auto px-gutter">
+          <div class="text-center mb-xl">
+            <h2 class="font-h2 text-h2 text-primary mb-sm">
+              The Cycle of Stewardship
+            </h2>
+            <p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">
+              Every step is recorded on Solana. Transparent, instant,
+              verifiable.
+            </p>
+          </div>
+          <div class="grid md:grid-cols-4 gap-lg">
+            <div
+              class="bg-surface p-lg rounded-2xl border border-outline-variant/10 hover:shadow-sm transition-all group text-center"
+            >
+              <div
+                class="w-16 h-16 rounded-xl bg-primary-fixed flex items-center justify-center text-primary mb-md mx-auto group-hover:scale-110 transition-transform"
+              >
+                <span class="material-symbols-outlined text-4xl"
+                  >add_circle</span
+                >
+              </div>
+              <h3 class="font-h3 text-[20px] text-primary mb-sm">
+                1. Company Creates
+              </h3>
+              <p class="text-on-surface-variant font-body-md text-sm">
+                Company deploys a challenge on-chain and funds the mission pool
+                with SOL.
+              </p>
+            </div>
+            <div
+              class="bg-surface p-lg rounded-2xl border border-outline-variant/10 hover:shadow-sm transition-all group text-center"
+            >
+              <div
+                class="w-16 h-16 rounded-xl bg-secondary-fixed flex items-center justify-center text-secondary mb-md mx-auto group-hover:scale-110 transition-transform"
+              >
+                <span class="material-symbols-outlined text-4xl">eco</span>
+              </div>
+              <h3 class="font-h3 text-[20px] text-primary mb-sm">
+                2. User Joins
+              </h3>
+              <p class="text-on-surface-variant font-body-md text-sm">
+                User connects wallet, joins the challenge. Their participation
+                is recorded on-chain.
+              </p>
+            </div>
+            <div
+              class="bg-surface p-lg rounded-2xl border border-outline-variant/10 hover:shadow-sm transition-all group text-center"
+            >
+              <div
+                class="w-16 h-16 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary mb-md mx-auto group-hover:scale-110 transition-transform"
+              >
+                <span class="material-symbols-outlined text-4xl"
+                  >upload_file</span
+                >
+              </div>
+              <h3 class="font-h3 text-[20px] text-primary mb-sm">
+                3. Submit Proof
+              </h3>
+              <p class="text-on-surface-variant font-body-md text-sm">
+                User submits photo proof via IPFS link. Stored immutably
+                on-chain.
+              </p>
+            </div>
+            <div
+              class="bg-surface p-lg rounded-2xl border border-outline-variant/10 hover:shadow-sm transition-all group text-center"
+            >
+              <div
+                class="w-16 h-16 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container mb-md mx-auto group-hover:scale-110 transition-transform"
+              >
+                <span class="material-symbols-outlined text-4xl">payments</span>
+              </div>
+              <h3 class="font-h3 text-[20px] text-primary mb-sm">
+                4. SOL Released
+              </h3>
+              <p class="text-on-surface-variant font-body-md text-sm">
+                Company approves. SOL transfers automatically from mission pool
+                to user wallet.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-xl">
+        <div class="max-w-[1280px] mx-auto px-gutter">
+          <div class="bg-primary-container rounded-3xl p-xl text-center">
+            <h2 class="font-h2 text-h2 text-on-primary-container mb-md">
+              Ready to prove your impact?
+            </h2>
+            <p class="font-body-lg text-on-primary-container opacity-80 mb-lg">
+              Connect Phantom on Devnet and start earning SOL for doing good.
+            </p>
+            <button
+              onclick="connectWallet()"
+              class="bg-secondary text-white px-8 py-4 rounded-full font-button text-lg hover:opacity-90 active:scale-95 transition-all"
+            >
+              Connect Phantom (Devnet)
+            </button>
+            <p class="mt-md font-label-sm text-on-primary-container opacity-60">
+              Mainnet wallets will be blocked automatically
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="bg-surface-container-highest py-lg border-t border-outline-variant/10"
+    >
+      <div
+        class="max-w-[1280px] mx-auto px-gutter flex flex-col md:flex-row justify-between items-center gap-md"
+      >
+        <div class="text-primary font-bold font-h3">Proof of Good</div>
+        <div class="flex gap-lg font-label-sm text-on-surface-variant">
+          <a class="hover:text-primary" href="#">Documentation</a>
+          <a class="hover:text-primary" href="#">GitHub</a>
+        </div>
+        <p class="text-on-surface-variant text-sm">
+          © 2024 Proof of Good Protocol
+        </p>
+      </div>
+    </footer>
+
+    <nav
+      class="lg:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-surface z-50 rounded-t-xl shadow-[0_-4px_12px_rgba(45,71,57,0.08)]"
+    >
+      <a
+        href="index.html"
+        class="flex flex-col items-center bg-primary-container text-on-primary-container rounded-full px-4 py-1"
+        ><span class="material-symbols-outlined">home</span
+        ><span class="font-label-sm text-xs">Home</span></a
+      >
+      <a
+        href="missions.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">target</span
+        ><span class="font-label-sm text-xs">Missions</span></a
+      >
+      <a
+        href="submit-proof.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">upload_file</span
+        ><span class="font-label-sm text-xs">Proof</span></a
+      >
+      <a
+        href="dashboard.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">person</span
+        ><span class="font-label-sm text-xs">Dashboard</span></a
+      >
+      <a
+        href="whats-next.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">rocket_launch</span
+        ><span class="font-label-sm text-xs">Roadmap</span></a
+      >
+    </nav>
+
+    <script src="solana.js"></script>
+    <script>
+      async function connectWallet() {
+        await window.POG.connectWallet((address) => {
+          showToast("Connected! Redirecting...", "check_circle");
+          setTimeout(() => (window.location.href = "dashboard.html"), 1800);
+        });
+      }
+      window.addEventListener("load", () =>
+        window.POG.autoConnect((address) => {
+          const short = address.slice(0, 4) + "..." + address.slice(-4);
+          document.getElementById("connectBtn").textContent = short;
+        }),
+      );
+      function onGuestConnected(address) {
+        showToast("Viewing as Judge — read-only mode", "visibility");
+        setTimeout(() => (window.location.href = "dashboard.html"), 1800);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+{
+  "version": "0.1.0",
+  "name": "proof_of_good",
+  "instructions": [
+    {
+      "name": "createChallenge",
+      "accounts": [
+        { "name": "challenge", "isMut": true, "isSigner": true },
+        { "name": "company", "isMut": true, "isSigner": true },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": [
+        { "name": "title", "type": "string" },
+        { "name": "rewardAmount", "type": "u64" },
+        { "name": "maxParticipants", "type": "u8" }
+      ]
+    },
+    {
+      "name": "joinChallenge",
+      "accounts": [
+        { "name": "challenge", "isMut": true, "isSigner": false },
+        { "name": "participant", "isMut": true, "isSigner": true },
+        { "name": "user", "isMut": true, "isSigner": true },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": []
+    },
+    {
+      "name": "submitProof",
+      "accounts": [
+        { "name": "participant", "isMut": true, "isSigner": false },
+        { "name": "user", "isMut": false, "isSigner": true }
+      ],
+      "args": [{ "name": "proofUri", "type": "string" }]
+    },
+    {
+      "name": "approveAndDistribute",
+      "accounts": [
+        { "name": "challenge", "isMut": true, "isSigner": false },
+        { "name": "participant", "isMut": true, "isSigner": false },
+        { "name": "user", "isMut": true, "isSigner": false },
+        { "name": "company", "isMut": false, "isSigner": true },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Challenge",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "authority", "type": "publicKey" },
+          { "name": "title", "type": "string" },
+          { "name": "rewardAmount", "type": "u64" },
+          { "name": "maxParticipants", "type": "u8" },
+          { "name": "participantCount", "type": "u8" },
+          { "name": "verifiedCount", "type": "u8" },
+          { "name": "isActive", "type": "bool" }
+        ]
+      }
+    },
+    {
+      "name": "Participant",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "user", "type": "publicKey" },
+          { "name": "challenge", "type": "publicKey" },
+          { "name": "proofUri", "type": "string" },
+          { "name": "isVerified", "type": "bool" }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "ChallengeNotActive",
+      "msg": "This challenge is no longer active"
+    },
+    { "code": 6001, "name": "ChallengeFull", "msg": "This challenge is full" },
+    {
+      "code": 6002,
+      "name": "Unauthorized",
+      "msg": "You are not authorized to perform this action"
+    },
+    {
+      "code": 6003,
+      "name": "AlreadySubmitted",
+      "msg": "Proof has already been submitted"
+    },
+    {
+      "code": 6004,
+      "name": "NoProofSubmitted",
+      "msg": "No proof has been submitted yet"
+    },
+    {
+      "code": 6005,
+      "name": "AlreadyVerified",
+      "msg": "This participant has already been verified"
+    },
+    {
+      "code": 6006,
+      "name": "MathError",
+      "msg": "Math error during reward calculation"
+    }
+  ]
+}

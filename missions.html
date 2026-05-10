@@ -1,0 +1,558 @@
+<!doctype html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Proof of Good | Missions</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
+    <script src="https://bundle.run/buffer@6.0.3"></script>
+    <script>
+      window.Buffer = buffer.Buffer;
+    </script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              outline: "#727973",
+              "inverse-on-surface": "#f3f0eb",
+              "error-container": "#ffdad6",
+              "on-secondary-fixed": "#380d00",
+              "on-background": "#1c1c19",
+              "on-tertiary-fixed": "#131d1c",
+              "surface-variant": "#e5e2dd",
+              "on-surface": "#1c1c19",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#b0cdbb",
+              "tertiary-fixed-dim": "#bdc9c6",
+              "on-primary-fixed-variant": "#324c3e",
+              "surface-dim": "#dcdad5",
+              primary: "#173124",
+              background: "#fcf9f4",
+              "surface-container": "#f0ede8",
+              "on-secondary-container": "#762f12",
+              "on-secondary": "#ffffff",
+              "surface-bright": "#fcf9f4",
+              "outline-variant": "#c2c8c2",
+              "surface-container-low": "#f6f3ee",
+              "secondary-fixed-dim": "#ffb59b",
+              "on-tertiary-container": "#a5b1ae",
+              "on-tertiary": "#ffffff",
+              "surface-container-highest": "#e5e2dd",
+              "secondary-container": "#fe9974",
+              "tertiary-fixed": "#d9e5e2",
+              "on-tertiary-fixed-variant": "#3e4947",
+              "on-surface-variant": "#424844",
+              "primary-container": "#2d4739",
+              "secondary-fixed": "#ffdbcf",
+              "surface-container-high": "#ebe8e3",
+              "on-secondary-fixed-variant": "#783114",
+              "inverse-surface": "#31302d",
+              error: "#ba1a1a",
+              secondary: "#974729",
+              "on-primary": "#ffffff",
+              "on-primary-fixed": "#062014",
+              surface: "#fcf9f4",
+              "tertiary-container": "#394442",
+              tertiary: "#232e2c",
+              "surface-tint": "#496455",
+              "on-error-container": "#93000a",
+              "on-error": "#ffffff",
+              "on-primary-container": "#98b5a3",
+              "inverse-primary": "#b0cdbb",
+              "primary-fixed": "#ccead6",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              md: "24px",
+              lg: "48px",
+              sm: "12px",
+              xs: "4px",
+              xl: "80px",
+              unit: "8px",
+              margin: "32px",
+              gutter: "24px",
+            },
+            fontFamily: {
+              h3: ["Newsreader"],
+              h2: ["Newsreader"],
+              h1: ["Newsreader"],
+              button: ["Be Vietnam Pro"],
+              "label-sm": ["Be Vietnam Pro"],
+              "body-md": ["Be Vietnam Pro"],
+              "body-lg": ["Be Vietnam Pro"],
+            },
+            fontSize: {
+              h3: ["28px", { lineHeight: "1.3", fontWeight: "500" }],
+              h2: [
+                "36px",
+                {
+                  lineHeight: "1.2",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              h1: [
+                "48px",
+                {
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "600",
+                },
+              ],
+              button: ["16px", { lineHeight: "1.0", fontWeight: "600" }],
+              "label-sm": [
+                "14px",
+                {
+                  lineHeight: "1.4",
+                  letterSpacing: "0.02em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+              "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .grainy-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      #toast {
+        transition: opacity 0.3s ease;
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface font-body-md">
+    <div class="grainy-overlay"></div>
+
+    <!-- Toast -->
+    <div
+      id="toast"
+      class="fixed top-24 left-1/2 -translate-x-1/2 z-[9998] opacity-0 pointer-events-none"
+      style="transition: opacity 0.3s ease; min-width: 320px"
+    >
+      <div
+        class="bg-primary-container text-on-primary-container px-6 py-3 rounded-2xl font-label-sm shadow-lg"
+      >
+        <div class="flex items-center gap-2 mb-1">
+          <span class="material-symbols-outlined text-sm" id="toast-icon"
+            >check_circle</span
+          >
+          <span id="toast-msg"></span>
+        </div>
+        <a
+          id="explorerLink"
+          href="#"
+          target="_blank"
+          class="hidden text-xs underline opacity-70 block mt-1"
+          >View on Solana Explorer →</a
+        >
+      </div>
+    </div>
+
+    <!-- Network Error Banner -->
+    <div
+      id="networkError"
+      class="hidden fixed top-[72px] left-0 w-full z-40 bg-error text-on-error px-gutter py-3 text-center font-label-sm"
+    >
+      ⚠️ <strong>Mainnet detected!</strong> Switch Phantom to Devnet: Settings →
+      Developer Settings → Change Network → Devnet
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full bg-surface-container-low z-50 shadow-sm">
+      <div
+        class="flex justify-between items-center px-gutter py-4 max-w-[1280px] mx-auto"
+      >
+        <a href="index.html" class="font-h2 text-h2 font-semibold text-primary"
+          >Proof of Good</a
+        >
+        <nav class="hidden md:flex items-center gap-lg">
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="index.html"
+            >Home</a
+          >
+          <a
+            class="text-primary font-bold border-b-2 border-primary font-label-sm"
+            href="missions.html"
+            >Missions</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="dashboard.html"
+            >Dashboard</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="company.html"
+            >Company</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="whats-next.html"
+            >What's Next</a
+          >
+          <button
+            id="connectBtn"
+            onclick="connectWallet()"
+            class="bg-primary text-on-primary px-6 py-3 rounded-full font-button active:scale-95 transition-transform"
+          >
+            Connect Wallet
+          </button>
+        </nav>
+        <button class="p-2 text-primary md:hidden">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="pt-[80px] pb-32">
+      <div class="max-w-[1280px] mx-auto px-gutter py-xl">
+        <div class="mb-xl">
+          <span
+            class="inline-block px-4 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm mb-md"
+            >Active On-Chain Challenges</span
+          >
+          <h1 class="font-h1 text-h1 text-primary mb-sm">Missions</h1>
+          <p class="font-body-lg text-on-surface-variant max-w-2xl">
+            Join a verified mission, complete the action, and submit your proof.
+            Every contribution is recorded on Solana Devnet.
+          </p>
+        </div>
+
+        <!-- Live challenges loaded from chain -->
+        <div id="chainMissions" class="mb-xl">
+          <div class="flex items-center justify-between mb-md">
+            <h2 class="font-h2 text-[24px] text-primary">
+              Live On-Chain Missions
+            </h2>
+            <button
+              onclick="loadChainMissions()"
+              class="flex items-center gap-xs font-label-sm text-secondary hover:underline"
+            >
+              <span class="material-symbols-outlined text-sm">refresh</span>
+              Refresh
+            </button>
+          </div>
+          <div
+            id="chainMissionsGrid"
+            class="grid md:grid-cols-2 lg:grid-cols-3 gap-lg"
+          >
+            <div
+              class="col-span-full text-center py-xl text-on-surface-variant"
+            >
+              <span class="material-symbols-outlined text-[48px] mb-sm block"
+                >cloud_sync</span
+              >
+              <p class="font-body-md">
+                Connect your wallet to load live missions from Solana
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit proof CTA -->
+        <div
+          class="bg-primary-container rounded-2xl p-lg flex flex-col md:flex-row items-center justify-between gap-md mt-xl"
+        >
+          <div>
+            <h3 class="font-h3 text-h3 text-on-primary-container mb-xs">
+              Already completed a mission?
+            </h3>
+            <p class="text-on-primary-container opacity-80 font-body-md">
+              Submit your proof of good deed and get verified on-chain.
+            </p>
+          </div>
+          <a
+            href="submit-proof.html"
+            class="bg-secondary text-white px-8 py-4 rounded-xl font-button hover:opacity-90 active:scale-95 transition-all whitespace-nowrap"
+            >Submit Proof →</a
+          >
+        </div>
+      </div>
+    </main>
+
+    <footer
+      class="bg-surface-container-highest py-lg border-t border-outline-variant/10"
+    >
+      <div
+        class="max-w-[1280px] mx-auto px-gutter flex justify-between items-center"
+      >
+        <div class="text-primary font-bold font-h3">Proof of Good</div>
+        <p class="text-on-surface-variant text-sm">
+          © 2024 Proof of Good Protocol
+        </p>
+      </div>
+    </footer>
+
+    <nav
+      class="lg:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-surface z-50 rounded-t-xl shadow-[0_-4px_12px_rgba(45,71,57,0.08)]"
+    >
+      <a
+        href="index.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">home</span
+        ><span class="font-label-sm text-xs">Home</span></a
+      >
+      <a
+        href="missions.html"
+        class="flex flex-col items-center bg-primary-container text-on-primary-container rounded-full px-4 py-1"
+        ><span class="material-symbols-outlined">target</span
+        ><span class="font-label-sm text-xs">Missions</span></a
+      >
+      <a
+        href="submit-proof.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">upload_file</span
+        ><span class="font-label-sm text-xs">Proof</span></a
+      >
+      <a
+        href="dashboard.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">person</span
+        ><span class="font-label-sm text-xs">Dashboard</span></a
+      >
+      <a
+        href="whats-next.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">rocket_launch</span
+        ><span class="font-label-sm text-xs">Roadmap</span></a
+      >
+    </nav>
+
+    <script src="solana.js"></script>
+    <script>
+      const PROGRAM_ID_PK = new solanaWeb3.PublicKey(
+        "EDjzi1LUdi5FkQSaSYr6D1sxCzVAu84aoYTaCdtkokgG",
+      );
+
+      async function connectWallet() {
+        await window.POG.connectWallet(async (address) => {
+          document.getElementById("connectBtn").textContent =
+            address.slice(0, 4) + "..." + address.slice(-4);
+          await loadChainMissions();
+        });
+      }
+
+      // Load all Challenge accounts from the program
+      async function loadChainMissions() {
+        const grid = document.getElementById("chainMissionsGrid");
+        grid.innerHTML = `<div class="col-span-full text-center py-xl text-on-surface-variant"><span class="material-symbols-outlined text-[48px] animate-pulse block">cloud_sync</span><p class="font-body-md mt-sm">Loading missions from Solana...</p></div>`;
+        try {
+          const conn = window.POG.connection;
+          // Get all accounts owned by our program
+          const accounts = await conn.getProgramAccounts(PROGRAM_ID_PK, {
+            filters: [{ dataSize: 116 }], // Challenge account size: 8 discriminator + ~108 data
+          });
+
+          if (accounts.length === 0) {
+            grid.innerHTML = `<div class="col-span-full bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-xl text-center"><span class="material-symbols-outlined text-[64px] text-on-surface-variant mb-md block">inbox</span><h3 class="font-h3 text-[20px] text-primary mb-sm">No missions yet</h3><p class="font-body-md text-on-surface-variant mb-lg">A company needs to create the first challenge on the Company dashboard.</p><a href="company.html" class="bg-primary text-on-primary px-6 py-3 rounded-xl font-button inline-block">Go to Company Dashboard →</a></div>`;
+            return;
+          }
+
+          grid.innerHTML = "";
+          for (const acc of accounts) {
+            try {
+              const card = buildMissionCard(
+                acc.pubkey.toString(),
+                acc.account.data,
+              );
+              if (card) grid.appendChild(card);
+            } catch (e) {
+              /* skip malformed accounts */
+            }
+          }
+        } catch (e) {
+          grid.innerHTML = `<div class="col-span-full text-center py-xl"><p class="text-error font-body-md">Failed to load missions. Make sure you're connected to Devnet.</p><button onclick="loadChainMissions()" class="mt-md bg-primary text-on-primary px-4 py-2 rounded-xl font-button">Retry</button></div>`;
+        }
+      }
+
+      function buildMissionCard(pubkeyStr, data) {
+        // Manual deserialization of Challenge account
+        // Layout: 8 (discriminator) + 32 (authority pubkey) + 4+title_len (title string) + 8 (reward_amount u64) + 1 (max_participants) + 1 (participant_count) + 1 (verified_count) + 1 (is_active)
+        try {
+          let offset = 8; // skip discriminator
+          // authority pubkey (32 bytes)
+          offset += 32;
+          // title string: 4 bytes length + bytes
+          const titleLen = data.readUInt32LE(offset);
+          offset += 4;
+          const title = data.slice(offset, offset + titleLen).toString("utf8");
+          offset += titleLen;
+          // reward_amount u64 (8 bytes) - use BigInt
+          const rewardLamports = data.readBigUInt64LE(offset);
+          offset += 8;
+          const rewardSol = (Number(rewardLamports) / 1e9).toFixed(4);
+          // max_participants u8
+          const maxP = data.readUInt8(offset);
+          offset += 1;
+          // participant_count u8
+          const partCount = data.readUInt8(offset);
+          offset += 1;
+          // verified_count u8
+          const verCount = data.readUInt8(offset);
+          offset += 1;
+          // is_active bool
+          const isActive = data.readUInt8(offset) === 1;
+
+          if (!isActive) return null; // Only show active missions
+
+          const pct = maxP > 0 ? Math.round((partCount / maxP) * 100) : 0;
+          const isFull = partCount >= maxP;
+
+          const div = document.createElement("div");
+          div.className =
+            "bg-surface-container-lowest border border-outline-variant/10 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all";
+          div.innerHTML = `
+        <div class="h-32 bg-primary-fixed/40 flex items-center justify-center relative">
+          <span class="material-symbols-outlined text-[60px] text-primary opacity-30">eco</span>
+          <div class="absolute top-sm right-sm">
+            <span class="bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full font-label-sm text-xs">Active ✓</span>
+          </div>
+        </div>
+        <div class="p-md">
+          <div class="flex justify-between items-start mb-sm">
+            <h3 class="font-h3 text-[18px] text-primary">${title}</h3>
+            <span class="bg-secondary-fixed text-on-secondary-container px-2 py-0.5 rounded-full font-label-sm text-xs">${rewardSol} SOL</span>
+          </div>
+          <p class="text-on-surface-variant font-body-md text-sm mb-md">Complete this mission, submit photo proof on-chain, and earn ${rewardSol} SOL.</p>
+          <div class="flex justify-between text-label-sm text-on-surface-variant mb-sm">
+            <span>${partCount} / ${maxP} joined</span>
+            <span>Reward per person: ${maxP > 0 ? (Number(rewardLamports) / 1e9 / maxP).toFixed(4) : 0} SOL</span>
+          </div>
+          <div class="w-full bg-surface-container rounded-full h-1.5 mb-md">
+            <div class="bg-secondary h-1.5 rounded-full transition-all" style="width:${pct}%"></div>
+          </div>
+          <div class="text-xs text-on-surface-variant mb-sm font-label-sm truncate">
+            Account: <span class="font-mono">${pubkeyStr.slice(0, 8)}...${pubkeyStr.slice(-6)}</span>
+          </div>
+          ${
+            isFull
+              ? `<button disabled class="w-full bg-surface-container text-on-surface-variant py-3 rounded-xl font-button cursor-not-allowed">Mission Full</button>`
+              : `<button onclick="joinMission('${pubkeyStr}', this)" class="w-full bg-primary text-on-primary py-3 rounded-xl font-button hover:bg-primary-container transition-colors active:scale-95">Join Mission</button>`
+          }
+        </div>`;
+          return div;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function joinMission(challengePubkeyStr, btn) {
+        if (!window.POG.walletAddress) {
+          showToast("Connect your wallet first!", "wallet");
+          return;
+        }
+        btn.textContent = "Joining on-chain...";
+        btn.disabled = true;
+
+        try {
+          const conn = window.POG.connection;
+          const userPk = new solanaWeb3.PublicKey(window.POG.walletAddress);
+          const challengePk = new solanaWeb3.PublicKey(challengePubkeyStr);
+          const participantKp = solanaWeb3.Keypair.generate();
+
+          // Build joinChallenge instruction manually using the IDL layout
+          // Discriminator for joinChallenge = sha256("global:join_challenge")[0:8]
+          const discriminator = Buffer.from([
+            41, 104, 214, 73, 32, 168, 76, 79,
+          ]); // joinChallenge discriminator
+
+          const keys = [
+            { pubkey: challengePk, isSigner: false, isWritable: true },
+            {
+              pubkey: participantKp.publicKey,
+              isSigner: true,
+              isWritable: true,
+            },
+            { pubkey: userPk, isSigner: true, isWritable: true },
+            {
+              pubkey: solanaWeb3.SystemProgram.programId,
+              isSigner: false,
+              isWritable: false,
+            },
+          ];
+
+          const instruction = new solanaWeb3.TransactionInstruction({
+            keys,
+            programId: PROGRAM_ID_PK,
+            data: discriminator,
+          });
+
+          const tx = new solanaWeb3.Transaction().add(instruction);
+          const { blockhash } = await conn.getLatestBlockhash();
+          tx.recentBlockhash = blockhash;
+          tx.feePayer = userPk;
+
+          // Sign with both user (Phantom) and new participant keypair
+          tx.partialSign(participantKp);
+          const signedTx = await window.solana.signTransaction(tx);
+          const sig = await conn.sendRawTransaction(signedTx.serialize());
+          await conn.confirmTransaction(sig, "confirmed");
+
+          // Store participant pubkey in sessionStorage for submit-proof page
+          sessionStorage.setItem(
+            "participantPubkey_" + challengePubkeyStr,
+            participantKp.publicKey.toString(),
+          );
+          sessionStorage.setItem(
+            "participantSecret_" + challengePubkeyStr,
+            JSON.stringify(Array.from(participantKp.secretKey)),
+          );
+
+          btn.textContent = "Joined ✓";
+          btn.classList.replace("bg-primary", "bg-primary-fixed");
+          btn.classList.replace("text-on-primary", "text-on-primary-fixed");
+          showToast("Joined mission on-chain!", "check_circle");
+          showExplorerLink(sig);
+        } catch (e) {
+          btn.textContent = "Join Mission";
+          btn.disabled = false;
+          showToast("Error: " + (e.message || "Transaction failed"), "error");
+        }
+      }
+
+      window.addEventListener("load", async () => {
+        await window.POG.autoConnect(async (address) => {
+          document.getElementById("connectBtn").textContent =
+            address.slice(0, 4) + "..." + address.slice(-4);
+          await loadChainMissions();
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Proof of Good | What's Next</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config={darkMode:"class",theme:{extend:{colors:{"outline":"#727973","inverse-on-surface":"#f3f0eb","error-container":"#ffdad6","on-secondary-fixed":"#380d00","on-background":"#1c1c19","on-tertiary-fixed":"#131d1c","surface-variant":"#e5e2dd","on-surface":"#1c1c19","surface-container-lowest":"#ffffff","primary-fixed-dim":"#b0cdbb","tertiary-fixed-dim":"#bdc9c6","on-primary-fixed-variant":"#324c3e","surface-dim":"#dcdad5","primary":"#173124","background":"#fcf9f4","surface-container":"#f0ede8","on-secondary-container":"#762f12","on-secondary":"#ffffff","surface-bright":"#fcf9f4","outline-variant":"#c2c8c2","surface-container-low":"#f6f3ee","secondary-fixed-dim":"#ffb59b","on-tertiary-container":"#a5b1ae","on-tertiary":"#ffffff","surface-container-highest":"#e5e2dd","secondary-container":"#fe9974","tertiary-fixed":"#d9e5e2","on-tertiary-fixed-variant":"#3e4947","on-surface-variant":"#424844","primary-container":"#2d4739","secondary-fixed":"#ffdbcf","surface-container-high":"#ebe8e3","on-secondary-fixed-variant":"#783114","inverse-surface":"#31302d","error":"#ba1a1a","secondary":"#974729","on-primary":"#ffffff","on-primary-fixed":"#062014","surface":"#fcf9f4","tertiary-container":"#394442","tertiary":"#232e2c","surface-tint":"#496455","on-error-container":"#93000a","on-error":"#ffffff","on-primary-container":"#98b5a3","inverse-primary":"#b0cdbb","primary-fixed":"#ccead6"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{md:"24px",lg:"48px",sm:"12px",xs:"4px",xl:"80px",unit:"8px",margin:"32px",gutter:"24px"},fontFamily:{h3:["Newsreader"],h2:["Newsreader"],h1:["Newsreader"],button:["Be Vietnam Pro"],"label-sm":["Be Vietnam Pro"],"body-md":["Be Vietnam Pro"],"body-lg":["Be Vietnam Pro"]},fontSize:{h3:["28px",{lineHeight:"1.3",fontWeight:"500"}],h2:["36px",{lineHeight:"1.2",letterSpacing:"-0.01em",fontWeight:"600"}],h1:["48px",{lineHeight:"1.1",letterSpacing:"-0.02em",fontWeight:"600"}],button:["16px",{lineHeight:"1.0",fontWeight:"600"}],"label-sm":["14px",{lineHeight:"1.4",letterSpacing:"0.02em",fontWeight:"600"}],"body-md":["16px",{lineHeight:"1.6",fontWeight:"400"}],"body-lg":["18px",{lineHeight:"1.6",fontWeight:"400"}]}}}}
+</script>
+<style>
+  .grainy-overlay{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;opacity:0.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");}
+  .material-symbols-outlined{font-variation-settings:"FILL" 0,"wght" 400,"GRAD" 0,"opsz" 24;}
+  .phase-line{position:relative;}
+  .phase-line::before{content:'';position:absolute;left:28px;top:60px;bottom:-48px;width:2px;background:linear-gradient(to bottom,#2d4739,#ccead6);z-index:0;}
+  .phase-line:last-child::before{display:none;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+  .fade-up{animation:fadeUp 0.6s ease forwards;opacity:0;}
+  .fade-up:nth-child(1){animation-delay:0.1s;}
+  .fade-up:nth-child(2){animation-delay:0.2s;}
+  .fade-up:nth-child(3){animation-delay:0.3s;}
+  .fade-up:nth-child(4){animation-delay:0.4s;}
+  .fade-up:nth-child(5){animation-delay:0.5s;}
+  .fade-up:nth-child(6){animation-delay:0.6s;}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+<div class="grainy-overlay"></div>
+
+<!-- Header -->
+<header class="fixed top-0 w-full bg-surface-container-low z-50 shadow-sm">
+  <div class="flex justify-between items-center px-gutter py-4 max-w-[1280px] mx-auto">
+    <a href="index.html" class="font-h2 text-h2 font-semibold text-primary">Proof of Good</a>
+    <nav class="hidden md:flex items-center gap-lg">
+      <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm" href="index.html">Home</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm" href="missions.html">Missions</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm" href="dashboard.html">Dashboard</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm" href="company.html">Company</a>
+      <a class="text-primary font-bold border-b-2 border-primary font-label-sm" href="whats-next.html">What's Next</a>
+    </nav>
+    <button class="p-2 text-primary md:hidden"><span class="material-symbols-outlined">menu</span></button>
+  </div>
+</header>
+
+<main class="pt-[80px] pb-32">
+
+  <!-- Hero -->
+  <section class="max-w-[1280px] mx-auto px-gutter py-xl">
+    <div class="max-w-3xl">
+      <span class="inline-block px-4 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm mb-md">From MVP to Movement</span>
+      <h1 class="font-h1 text-h1 text-primary mb-md leading-[1.1]">What's Next for<br/><span class="text-secondary italic">Proof of Good?</span></h1>
+      <p class="font-body-lg text-on-surface-variant max-w-2xl">Our current build proves the core concept — verified, on-chain good deeds rewarded in SOL. But the full vision is much bigger. Here's how we turn this MVP into a platform that companies, communities, and councils actually depend on.</p>
+    </div>
+  </section>
+
+  <!-- Where We Are Now -->
+  <section class="bg-surface-container-low py-xl">
+    <div class="max-w-[1280px] mx-auto px-gutter">
+      <h2 class="font-h2 text-h2 text-primary mb-lg">Where We Are Now</h2>
+      <div class="grid md:grid-cols-4 gap-md">
+        <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm fade-up">
+          <div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center mb-sm"><span class="material-symbols-outlined text-primary">add_circle</span></div>
+          <p class="font-bold text-primary mb-xs">Create Challenges</p>
+          <p class="font-body-md text-on-surface-variant text-sm">Companies deploy on-chain missions with SOL reward pools on Solana Devnet.</p>
+          <span class="inline-block mt-sm bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded-full font-label-sm text-xs">✓ Built</span>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm fade-up">
+          <div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center mb-sm"><span class="material-symbols-outlined text-secondary">eco</span></div>
+          <p class="font-bold text-primary mb-xs">Join & Participate</p>
+          <p class="font-body-md text-on-surface-variant text-sm">Users connect Phantom wallets and join missions — participation recorded on-chain.</p>
+          <span class="inline-block mt-sm bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded-full font-label-sm text-xs">✓ Built</span>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm fade-up">
+          <div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center mb-sm"><span class="material-symbols-outlined text-tertiary">upload_file</span></div>
+          <p class="font-bold text-primary mb-xs">Submit Proof</p>
+          <p class="font-body-md text-on-surface-variant text-sm">IPFS photo links stored immutably on-chain. Verifiable by anyone, forever.</p>
+          <span class="inline-block mt-sm bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded-full font-label-sm text-xs">✓ Built</span>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm fade-up">
+          <div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center mb-sm"><span class="material-symbols-outlined text-on-primary-container">payments</span></div>
+          <p class="font-bold text-primary mb-xs">Distribute SOL</p>
+          <p class="font-body-md text-on-surface-variant text-sm">Company approves proof. SOL transfers from mission pool to user wallet automatically.</p>
+          <span class="inline-block mt-sm bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded-full font-label-sm text-xs">✓ Built</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phased Roadmap -->
+  <section class="max-w-[1280px] mx-auto px-gutter py-xl">
+    <h2 class="font-h2 text-h2 text-primary mb-sm">The Roadmap</h2>
+    <p class="font-body-lg text-on-surface-variant mb-xl max-w-2xl">Four phases to take Proof of Good from a working prototype to a platform companies and communities depend on.</p>
+
+    <div class="grid lg:grid-cols-2 gap-xl">
+
+      <!-- Phase 1 -->
+      <div class="phase-line">
+        <div class="flex gap-lg">
+          <div class="shrink-0 relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center shadow-lg">
+              <span class="text-on-primary font-bold font-h3">1</span>
+            </div>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-sm mb-sm flex-wrap">
+              <h3 class="font-h3 text-h3 text-primary">Impact Points System</h3>
+              <span class="bg-secondary-fixed text-on-secondary-container px-3 py-0.5 rounded-full font-label-sm text-xs">Near Term</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-md">The biggest unlock for mainstream adoption. Introduce a points layer alongside SOL so companies can reward participants without navigating crypto regulation.</p>
+            <div class="space-y-sm">
+              <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-sm flex gap-sm">
+                <span class="material-symbols-outlined text-secondary text-sm mt-0.5 shrink-0">star</span>
+                <div>
+                  <p class="font-label-sm text-primary">Non-transferable Impact Points</p>
+                  <p class="font-body-md text-on-surface-variant text-sm">Users earn points per verified action. Points build reputation and unlock rewards — not tradable, so no FCA/MiCA friction.</p>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-sm flex gap-sm">
+                <span class="material-symbols-outlined text-secondary text-sm mt-0.5 shrink-0">redeem</span>
+                <div>
+                  <p class="font-label-sm text-primary">Points → Real Perks</p>
+                  <p class="font-body-md text-on-surface-variant text-sm">Redeem points for vouchers, sponsor discounts, event tickets, charity donations, or local business rewards. Makes the platform accessible to non-crypto users.</p>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-sm flex gap-sm">
+                <span class="material-symbols-outlined text-secondary text-sm mt-0.5 shrink-0">account_balance</span>
+                <div>
+                  <p class="font-label-sm text-primary">Crypto as Optional Rail</p>
+                  <p class="font-body-md text-on-surface-variant text-sm">SOL rewards remain available where legally appropriate. But companies can choose: fiat vouchers, gift cards, or SOL. This broadens our client base to councils, universities, and charities.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="phase-line">
+        <div class="flex gap-lg">
+          <div class="shrink-0 relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-secondary flex items-center justify-center shadow-lg">
+              <span class="text-white font-bold font-h3">2</span>
+            </div>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-sm mb-sm flex-wrap">
+              <h3 class="font-h3 text-h3 text-primary">Impact Score & ESG Dashboard</h3>
+              <span class="bg-secondary-fixed text-on-secondary-container px-3 py-0.5 rounded-full font-label-sm text-xs">Near Term</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-md">Replace boring CSR reports with a live, verifiable impact dashboard that companies can share with stakeholders, boards, and regulators.</p>
+            <div class="space-y-sm">
+              <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-sm flex gap-sm">
+                <span class="material-symbols-outlined text-secondary text-sm mt-0.5 shrink-0">analytics</span>
+                <div>
+                  <p class="font-label-sm text-primary">Live Impact Score</p>
+                  <p class="font-body-md text-on-surface-variant text-sm">A composite score calculated from: number of verified actions, geographic spread, participant diversity, mission categories, and community reach. Updated in real time on-chain.</p>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-sm flex gap-sm">
+                <span class="material-symbols-outlined text-secondary text-sm mt-0.5 shrink-0">description</span>
+                <div>
+                  <p class="font-label-sm text-primary">Auto-Generated ESG Reports</p>
+                  <p class="font-body-md text-on-surface-variant text-sm">Companies receive polished ESG/CSR reports generated from on-chain data. Instead of "we donated £10,000" they can say "we mobilised 2,000 residents and removed 4,500 bags of litter." That's the difference between a PR line and a verifiable claim.</p>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-sm flex gap-sm">
+                <span class="material-symbols-outlined text-secondary text-sm mt-0.5 shrink-0">verified_user</span>
+                <div>
+                  <p class="font-label-sm text-primary">ASA-Compliant Impact Claims</p>
+                  <p class="font-body-md text-on-surface-variant text-sm">Every claim is backed by on-chain proof. Companies can make environmental and community claims that are substantiated, transparent, and defensible — exactly what the ASA requires and what greenwashing regulations demand.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="phase-line">
+        <div class="flex gap-lg">
+          <div class="shrink-0 relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-tertiary flex items-center justify-center shadow-lg">
+              <span class="text-white font-bold font-h3">3</span>
+            </div>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-sm mb-sm flex-wrap">
+              <h3 class="font-h3 text-h3 text-primary">Verification & Trust Layer</h3>
+              <span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-0.5 rounded-full font-label-sm text-xs">Medium Term</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-md">The platform's credibility depends on proof being real. We build a layered verification system so trust scales with the value of the reward.</p>
+            <div class="space-y-sm">
+              <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-sm flex gap-sm">
+                <span class="material-symbols-outlined text-tertiary text-sm mt-0.5 shrink-0">smart_toy</span>
+                <div>
+                  <p class="font-label-sm text-primary">AI-Assisted Proof Checking</p>
+                  <p class="font-body-md text-on-surface-variant text-sm">Duplicate image detection, metadata verification, GPS validation, before/after comparison, and AI-generated image detection. Flags suspicious submissions automatically.</p>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-sm flex gap-sm">
+                <span class="material-symbols-outlined text-tertiary text-sm mt-0.5 shrink-0">group</span>
+                <div>
+                  <p class="font-label-sm text-primary">Community Verification</p>
+                  <p class="font-body-md text-on-surface-variant text-sm">Other local users confirm the action happened. "3 local users must confirm this area was cleaned." Peer validation reduces fraud and builds community trust.</p>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-sm flex gap-sm">
+                <span class="material-symbols-outlined text-tertiary text-sm mt-0.5 shrink-0">qr_code_scanner</span>
+                <div>
+                  <p class="font-label-sm text-primary">Partner Verification</p>
+                  <p class="font-body-md text-on-surface-variant text-sm">QR code scans at food banks, charity sign-offs, event check-ins. High-value missions require partner-verified completion — not just a photo.</p>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-sm flex gap-sm">
+                <span class="material-symbols-outlined text-tertiary text-sm mt-0.5 shrink-0">memory</span>
+                <div>
+                  <p class="font-label-sm text-primary">Account Compression (1000x Cost Reduction)</p>
+                  <p class="font-body-md text-on-surface-variant text-sm">Migrate from individual participant accounts to Solana's compressed account model using ZK-rollups. Reduces per-participant cost by up to 1000x — making micro-rewards economically viable for missions with tens of thousands of participants.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="phase-line">
+        <div class="flex gap-lg">
+          <div class="shrink-0 relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-primary-container flex items-center justify-center shadow-lg">
+              <span class="text-on-primary-container font-bold font-h3">4</span>
+            </div>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-sm mb-sm flex-wrap">
+              <h3 class="font-h3 text-h3 text-primary">Gamification & Community</h3>
+              <span class="bg-surface-container-high text-on-surface-variant px-3 py-0.5 rounded-full font-label-sm text-xs">Longer Term</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-md">Make doing good addictive. Status, streaks, and social proof are more powerful long-term motivators than money alone.</p>
+            <div class="space-y-sm">
+              <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-sm flex gap-sm">
+                <span class="material-symbols-outlined text-on-primary-container text-sm mt-0.5 shrink-0">military_tech</span>
+                <div>
+                  <p class="font-label-sm text-primary">Soulbound Badges & Identity</p>
+                  <p class="font-body-md text-on-surface-variant text-sm">Non-transferable NFT badges: Street Hero, Food Bank Champion, Climate Warrior, Local Legend. These build a permanent, verifiable "Proof of Good" identity — more valuable long-term than any tradable token.</p>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-sm flex gap-sm">
+                <span class="material-symbols-outlined text-on-primary-container text-sm mt-0.5 shrink-0">leaderboard</span>
+                <div>
+                  <p class="font-label-sm text-primary">Leaderboards & Leagues</p>
+                  <p class="font-body-md text-on-surface-variant text-sm">Local area, city, university, workplace, and team leaderboards. Companies can sponsor leagues: "Birmingham Community League — £50,000 reward pool for the top 100 teams improving their neighbourhood."</p>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-sm flex gap-sm">
+                <span class="material-symbols-outlined text-on-primary-container text-sm mt-0.5 shrink-0">groups</span>
+                <div>
+                  <p class="font-label-sm text-primary">Team Missions</p>
+                  <p class="font-body-md text-on-surface-variant text-sm">Families, schools, workplaces, religious groups, and student societies compete together. Unlocks employee engagement as a revenue channel alongside community CSR.</p>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-sm flex gap-sm">
+                <span class="material-symbols-outlined text-on-primary-container text-sm mt-0.5 shrink-0">payments</span>
+                <div>
+                  <p class="font-label-sm text-primary">Gasless Transactions</p>
+                  <p class="font-body-md text-on-surface-variant text-sm">Companies sponsoring missions also sponsor the gas fees. Users sign transactions but never pay. Removes the last barrier to mainstream adoption — no wallet, no SOL needed to participate.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Regulatory Note -->
+  <section class="bg-surface-container-low py-xl">
+    <div class="max-w-[1280px] mx-auto px-gutter">
+      <div class="grid lg:grid-cols-2 gap-xl items-start">
+        <div>
+          <h2 class="font-h2 text-h2 text-primary mb-md">On Regulation</h2>
+          <p class="font-body-lg text-on-surface-variant mb-md">We were advised early on to consider a points-first model rather than leading with crypto rewards — and we think that's the right strategic call for mainstream adoption, even if it wasn't our first instinct.</p>
+          <p class="font-body-md text-on-surface-variant mb-md">In the UK, the FCA's cryptoasset financial promotion regime applies to any firm marketing cryptoassets to UK consumers — regardless of where the firm is based. In the EU, MiCA introduces further requirements for crypto-asset service providers. Leading with SOL rewards narrows our addressable market to crypto-comfortable users and creates regulatory friction with councils, schools, and large corporates.</p>
+          <p class="font-body-md text-on-surface-variant">Our approach: <strong class="text-primary">lead with impact, add crypto as an optional rail.</strong> Companies choose their reward type — vouchers, gift cards, fiat, or SOL where appropriate. Solana remains our infrastructure backbone regardless. The blockchain is what makes the impact claims verifiable — that value exists whether or not the rewards are in SOL.</p>
+        </div>
+        <div class="space-y-md">
+          <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm">
+            <div class="flex items-center gap-sm mb-sm">
+              <span class="material-symbols-outlined text-primary">gavel</span>
+              <p class="font-bold text-primary">Phase 1: Points & Vouchers</p>
+            </div>
+            <p class="font-body-md text-on-surface-variant text-sm">Non-transferable points redeemable for real perks. Zero regulatory friction. Maximum company adoption.</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm">
+            <div class="flex items-center gap-sm mb-sm">
+              <span class="material-symbols-outlined text-secondary">account_balance</span>
+              <p class="font-bold text-primary">Phase 2: Fiat Reward Pools</p>
+            </div>
+            <p class="font-body-md text-on-surface-variant text-sm">GBP/USD reward pools. Users cash out via bank transfer, gift cards, or charity donation. Broad appeal to non-crypto users.</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm">
+            <div class="flex items-center gap-sm mb-sm">
+              <span class="material-symbols-outlined text-tertiary">currency_bitcoin</span>
+              <p class="font-bold text-primary">Phase 3: Crypto Optional</p>
+            </div>
+            <p class="font-body-md text-on-surface-variant text-sm">SOL, USDC, and other assets where legally appropriate. Crypto-native users and Web3-forward companies choose this. Never the only option.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Revenue Model -->
+  <section class="max-w-[1280px] mx-auto px-gutter py-xl">
+    <h2 class="font-h2 text-h2 text-primary mb-sm">How We Make Money</h2>
+    <p class="font-body-lg text-on-surface-variant mb-xl max-w-2xl">Multiple revenue streams that align with company CSR budgets rather than user wallets.</p>
+    <div class="grid md:grid-cols-3 gap-md">
+      <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm hover:shadow-md transition-all">
+        <div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center mb-sm"><span class="material-symbols-outlined text-primary">campaign</span></div>
+        <p class="font-bold text-primary mb-xs">Campaign Fee</p>
+        <p class="font-body-md text-on-surface-variant text-sm mb-sm">Companies pay to create a sponsored challenge.</p>
+        <div class="bg-surface-container rounded-xl p-sm">
+          <p class="font-label-sm text-xs text-on-surface-variant">Starter: £2,500 &nbsp;|&nbsp; City: £10,000 &nbsp;|&nbsp; National: £50,000+</p>
+        </div>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm hover:shadow-md transition-all">
+        <div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center mb-sm"><span class="material-symbols-outlined text-secondary">percent</span></div>
+        <p class="font-bold text-primary mb-xs">Platform Fee on Reward Pool</p>
+        <p class="font-body-md text-on-surface-variant text-sm mb-sm">5–15% of reward pool on each campaign.</p>
+        <div class="bg-surface-container rounded-xl p-sm">
+          <p class="font-label-sm text-xs text-on-surface-variant">£20,000 pool at 10% = £2,000 revenue per campaign</p>
+        </div>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm hover:shadow-md transition-all">
+        <div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center mb-sm"><span class="material-symbols-outlined text-tertiary">subscriptions</span></div>
+        <p class="font-bold text-primary mb-xs">SaaS Dashboard</p>
+        <p class="font-body-md text-on-surface-variant text-sm mb-sm">Monthly subscription for company ESG dashboard and reporting.</p>
+        <div class="bg-surface-container rounded-xl p-sm">
+          <p class="font-label-sm text-xs text-on-surface-variant">Recurring revenue from impact reporting & analytics</p>
+        </div>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm hover:shadow-md transition-all">
+        <div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center mb-sm"><span class="material-symbols-outlined text-primary">verified</span></div>
+        <p class="font-bold text-primary mb-xs">Verification Fee</p>
+        <p class="font-body-md text-on-surface-variant text-sm mb-sm">Charge per verified action based on verification level.</p>
+        <div class="bg-surface-container rounded-xl p-sm">
+          <p class="font-label-sm text-xs text-on-surface-variant">£0.25 light &nbsp;|&nbsp; £1.00 AI+GPS &nbsp;|&nbsp; £3.00 partner</p>
+        </div>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm hover:shadow-md transition-all">
+        <div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center mb-sm"><span class="material-symbols-outlined text-secondary">article</span></div>
+        <p class="font-bold text-primary mb-xs">Impact Reports</p>
+        <p class="font-body-md text-on-surface-variant text-sm mb-sm">Sell polished CSR/ESG reports generated from on-chain data.</p>
+        <div class="bg-surface-container rounded-xl p-sm">
+          <p class="font-label-sm text-xs text-on-surface-variant">Board packs, social media content, annual report exports</p>
+        </div>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-md shadow-sm hover:shadow-md transition-all">
+        <div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center mb-sm"><span class="material-symbols-outlined text-tertiary">store</span></div>
+        <p class="font-bold text-primary mb-xs">Marketplace Commission</p>
+        <p class="font-body-md text-on-surface-variant text-sm mb-sm">Local businesses provide rewards. We earn commission on redemptions.</p>
+        <div class="bg-surface-container rounded-xl p-sm">
+          <p class="font-label-sm text-xs text-on-surface-variant">Vouchers, gift cards, sponsored offers, local rewards</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- First Pilot -->
+  <section class="max-w-[1280px] mx-auto px-gutter pb-xl">
+    <div class="bg-primary-container rounded-3xl p-xl">
+      <div class="grid lg:grid-cols-2 gap-xl items-center">
+        <div class="text-on-primary-container">
+          <span class="inline-block px-4 py-1 rounded-full bg-white/10 font-label-sm mb-md">First Pilot Campaign</span>
+          <h2 class="font-h2 text-h2 mb-md">Clean Streets Birmingham</h2>
+          <p class="font-body-lg opacity-80 mb-lg">Our proposed first real-world pilot. A city-wide challenge with a local corporate sponsor — a supermarket, bank, property developer, or university partner.</p>
+          <div class="space-y-sm">
+            <div class="flex items-center gap-sm"><span class="material-symbols-outlined text-secondary-container">check_circle</span><span>£5,000 reward pool — 500 participants</span></div>
+            <div class="flex items-center gap-sm"><span class="material-symbols-outlined text-secondary-container">check_circle</span><span>Before/after photos + GPS verification</span></div>
+            <div class="flex items-center gap-sm"><span class="material-symbols-outlined text-secondary-container">check_circle</span><span>Impact report delivered to sponsor</span></div>
+            <div class="flex items-center gap-sm"><span class="material-symbols-outlined text-secondary-container">check_circle</span><span>Proves companies will pay & users will complete</span></div>
+          </div>
+        </div>
+        <div class="bg-white/10 rounded-2xl p-lg text-on-primary-container">
+          <p class="font-label-sm opacity-60 uppercase tracking-wider mb-md">What the Sponsor Gets</p>
+          <div class="space-y-sm">
+            <div class="flex justify-between border-b border-white/10 pb-sm">
+              <span class="font-body-md opacity-80">Verified participants</span>
+              <span class="font-bold">500</span>
+            </div>
+            <div class="flex justify-between border-b border-white/10 pb-sm">
+              <span class="font-body-md opacity-80">Areas cleaned</span>
+              <span class="font-bold">On-chain proof</span>
+            </div>
+            <div class="flex justify-between border-b border-white/10 pb-sm">
+              <span class="font-body-md opacity-80">Cost per verified action</span>
+              <span class="font-bold">£10</span>
+            </div>
+            <div class="flex justify-between border-b border-white/10 pb-sm">
+              <span class="font-body-md opacity-80">Media generated</span>
+              <span class="font-bold">500 photo proofs</span>
+            </div>
+            <div class="flex justify-between pt-sm">
+              <span class="font-bold">Impact claim</span>
+              <span class="font-bold text-primary-fixed">Verifiable ✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-surface-container-highest py-lg border-t border-outline-variant/10">
+  <div class="max-w-[1280px] mx-auto px-gutter flex flex-col md:flex-row justify-between items-center gap-md">
+    <div class="text-primary font-bold font-h3">Proof of Good</div>
+    <div class="flex gap-lg font-label-sm text-on-surface-variant">
+      <a class="hover:text-primary" href="#">Documentation</a>
+      <a class="hover:text-primary" href="#">GitHub</a>
+    </div>
+    <p class="text-on-surface-variant text-sm">© 2024 Proof of Good Protocol</p>
+  </div>
+</footer>
+
+<!-- Bottom Nav Mobile -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-surface z-50 rounded-t-xl shadow-[0_-4px_12px_rgba(45,71,57,0.08)]">
+  <a href="index.html" class="flex flex-col items-center text-on-surface-variant"><span class="material-symbols-outlined">home</span><span class="font-label-sm text-xs">Home</span></a>
+  <a href="missions.html" class="flex flex-col items-center text-on-surface-variant"><span class="material-symbols-outlined">target</span><span class="font-label-sm text-xs">Missions</span></a>
+  <a href="submit-proof.html" class="flex flex-col items-center text-on-surface-variant"><span class="material-symbols-outlined">upload_file</span><span class="font-label-sm text-xs">Proof</span></a>
+  <a href="whats-next.html" class="flex flex-col items-center bg-primary-container text-on-primary-container rounded-full px-4 py-1"><span class="material-symbols-outlined">rocket_launch</span><span class="font-label-sm text-xs">Roadmap</span></a>
+</nav>
+
+</body>
+</html>

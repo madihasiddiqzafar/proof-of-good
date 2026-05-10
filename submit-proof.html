@@ -1,0 +1,551 @@
+<!doctype html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Proof of Good | Submit Proof</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
+    <script src="https://bundle.run/buffer@6.0.3"></script>
+    <script>
+      window.Buffer = buffer.Buffer;
+    </script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              outline: "#727973",
+              "inverse-on-surface": "#f3f0eb",
+              "error-container": "#ffdad6",
+              "on-secondary-fixed": "#380d00",
+              "on-background": "#1c1c19",
+              "on-tertiary-fixed": "#131d1c",
+              "surface-variant": "#e5e2dd",
+              "on-surface": "#1c1c19",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#b0cdbb",
+              "tertiary-fixed-dim": "#bdc9c6",
+              "on-primary-fixed-variant": "#324c3e",
+              "surface-dim": "#dcdad5",
+              primary: "#173124",
+              background: "#fcf9f4",
+              "surface-container": "#f0ede8",
+              "on-secondary-container": "#762f12",
+              "on-secondary": "#ffffff",
+              "surface-bright": "#fcf9f4",
+              "outline-variant": "#c2c8c2",
+              "surface-container-low": "#f6f3ee",
+              "secondary-fixed-dim": "#ffb59b",
+              "on-tertiary-container": "#a5b1ae",
+              "on-tertiary": "#ffffff",
+              "surface-container-highest": "#e5e2dd",
+              "secondary-container": "#fe9974",
+              "tertiary-fixed": "#d9e5e2",
+              "on-tertiary-fixed-variant": "#3e4947",
+              "on-surface-variant": "#424844",
+              "primary-container": "#2d4739",
+              "secondary-fixed": "#ffdbcf",
+              "surface-container-high": "#ebe8e3",
+              "on-secondary-fixed-variant": "#783114",
+              "inverse-surface": "#31302d",
+              error: "#ba1a1a",
+              secondary: "#974729",
+              "on-primary": "#ffffff",
+              "on-primary-fixed": "#062014",
+              surface: "#fcf9f4",
+              "tertiary-container": "#394442",
+              tertiary: "#232e2c",
+              "surface-tint": "#496455",
+              "on-error-container": "#93000a",
+              "on-error": "#ffffff",
+              "on-primary-container": "#98b5a3",
+              "inverse-primary": "#b0cdbb",
+              "primary-fixed": "#ccead6",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              md: "24px",
+              lg: "48px",
+              sm: "12px",
+              xs: "4px",
+              xl: "80px",
+              unit: "8px",
+              margin: "32px",
+              gutter: "24px",
+            },
+            fontFamily: {
+              h3: ["Newsreader"],
+              h2: ["Newsreader"],
+              h1: ["Newsreader"],
+              button: ["Be Vietnam Pro"],
+              "label-sm": ["Be Vietnam Pro"],
+              "body-md": ["Be Vietnam Pro"],
+              "body-lg": ["Be Vietnam Pro"],
+            },
+            fontSize: {
+              h3: ["28px", { lineHeight: "1.3", fontWeight: "500" }],
+              h2: [
+                "36px",
+                {
+                  lineHeight: "1.2",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              h1: [
+                "48px",
+                {
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "600",
+                },
+              ],
+              button: ["16px", { lineHeight: "1.0", fontWeight: "600" }],
+              "label-sm": [
+                "14px",
+                {
+                  lineHeight: "1.4",
+                  letterSpacing: "0.02em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+              "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .grainy-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      #toast {
+        transition: opacity 0.3s ease;
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface font-body-md">
+    <div class="grainy-overlay"></div>
+
+    <!-- Toast -->
+    <div
+      id="toast"
+      class="fixed top-24 left-1/2 -translate-x-1/2 z-[9998] opacity-0 pointer-events-none"
+      style="transition: opacity 0.3s ease; min-width: 320px"
+    >
+      <div
+        class="bg-primary-container text-on-primary-container px-6 py-3 rounded-2xl font-label-sm shadow-lg"
+      >
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm" id="toast-icon"
+            >check_circle</span
+          >
+          <span id="toast-msg"></span>
+        </div>
+        <a
+          id="explorerLink"
+          href="#"
+          target="_blank"
+          class="hidden text-xs underline opacity-70 block mt-1"
+          >View on Solana Explorer →</a
+        >
+      </div>
+    </div>
+
+    <!-- Network Error Banner -->
+    <div
+      id="networkError"
+      class="hidden fixed top-[72px] left-0 w-full z-40 bg-error text-on-error px-gutter py-3 text-center font-label-sm"
+    >
+      ⚠️ <strong>Mainnet detected!</strong> Switch Phantom to Devnet: Settings →
+      Developer Settings → Change Network → Devnet
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full bg-surface-container-low z-50 shadow-sm">
+      <div
+        class="flex justify-between items-center px-gutter py-4 max-w-[1280px] mx-auto"
+      >
+        <a href="index.html" class="font-h2 text-h2 font-semibold text-primary"
+          >Proof of Good</a
+        >
+        <nav class="hidden md:flex items-center gap-lg">
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="index.html"
+            >Home</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="missions.html"
+            >Missions</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="dashboard.html"
+            >Dashboard</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="company.html"
+            >Company</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors font-label-sm"
+            href="whats-next.html"
+            >What's Next</a
+          >
+          <button
+            id="connectBtn"
+            onclick="connectWallet()"
+            class="bg-primary text-on-primary px-6 py-3 rounded-full font-button active:scale-95 transition-transform"
+          >
+            Connect Wallet
+          </button>
+        </nav>
+        <button class="p-2 text-primary md:hidden">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="pt-[80px] pb-32">
+      <div class="max-w-[680px] mx-auto px-gutter py-xl">
+        <div class="mb-xl text-center">
+          <span
+            class="inline-block px-4 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm mb-md"
+            >On-Chain Verification</span
+          >
+          <h1 class="font-h1 text-h1 text-primary mb-sm">Submit Your Proof</h1>
+          <p class="font-body-lg text-on-surface-variant">
+            Your proof URI will be stored permanently on Solana. The company
+            will verify and release your SOL reward.
+          </p>
+        </div>
+
+        <div
+          class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl p-lg shadow-sm"
+        >
+          <!-- Participant account input -->
+          <div class="mb-lg">
+            <label
+              class="block font-label-sm text-on-surface-variant mb-sm uppercase tracking-wider"
+              >Participant Account Address</label
+            >
+            <input
+              id="participantPubkey"
+              type="text"
+              placeholder="Your participant account pubkey (from joining the mission)"
+              class="w-full bg-surface-container border border-outline-variant rounded-xl px-md py-3 font-body-md font-mono text-sm focus:outline-none focus:border-primary transition-colors"
+            />
+            <p
+              id="autoFillNote"
+              class="mt-xs font-label-sm text-xs text-secondary hidden"
+            >
+              ✓ Auto-filled from your session
+            </p>
+            <p class="mt-xs font-label-sm text-xs text-on-surface-variant">
+              You received this when you joined a mission. Check your dashboard.
+            </p>
+          </div>
+
+          <!-- Proof URI -->
+          <div class="mb-lg">
+            <label
+              class="block font-label-sm text-on-surface-variant mb-sm uppercase tracking-wider"
+              >Proof URI (IPFS link)</label
+            >
+            <div class="relative">
+              <span
+                class="absolute left-md top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant"
+                >link</span
+              >
+              <input
+                id="proofUri"
+                type="text"
+                placeholder="ipfs://Qm... or https://..."
+                class="w-full bg-surface-container border border-outline-variant rounded-xl pl-12 pr-md py-3 font-body-md focus:outline-none focus:border-primary transition-colors"
+              />
+            </div>
+            <p class="mt-xs font-label-sm text-on-surface-variant text-xs">
+              Upload your photo to
+              <a
+                href="https://web3.storage"
+                target="_blank"
+                class="text-secondary underline"
+                >web3.storage</a
+              >
+              and paste the IPFS link. For demo: paste any URL as proof.
+            </p>
+          </div>
+
+          <!-- File upload visual helper -->
+          <div class="mb-lg">
+            <label
+              class="block font-label-sm text-on-surface-variant mb-sm uppercase tracking-wider"
+              >Upload Photo (optional preview)</label
+            >
+            <div
+              class="border-2 border-dashed border-outline-variant rounded-xl p-lg text-center hover:border-primary transition-colors cursor-pointer"
+              onclick="document.getElementById('fileInput').click()"
+            >
+              <span
+                class="material-symbols-outlined text-[40px] text-on-surface-variant mb-sm block"
+                >cloud_upload</span
+              >
+              <p class="font-body-md text-on-surface-variant text-sm">
+                Click to select your proof photo
+              </p>
+              <p class="font-label-sm text-xs text-on-surface-variant mt-xs">
+                JPG, PNG • Max 10MB
+              </p>
+              <input
+                type="file"
+                id="fileInput"
+                accept="image/*"
+                class="hidden"
+                onchange="handleFile(event)"
+              />
+            </div>
+            <div id="previewBox" class="hidden mt-sm">
+              <img
+                id="previewImg"
+                class="w-full rounded-xl max-h-48 object-cover border border-outline-variant/20"
+              />
+            </div>
+          </div>
+
+          <!-- Info box -->
+          <div
+            class="bg-primary-fixed/30 border border-primary/10 rounded-xl p-md mb-lg flex gap-sm"
+          >
+            <span class="material-symbols-outlined text-primary mt-0.5 shrink-0"
+              >info</span
+            >
+            <div>
+              <p class="font-label-sm text-primary mb-xs">What happens next?</p>
+              <p class="font-body-md text-on-surface-variant text-sm">
+                Your proof URI is stored permanently on-chain. The company
+                reviews it on their dashboard. Once approved, SOL is transferred
+                automatically from the mission pool to your wallet — viewable
+                live on Solana Explorer.
+              </p>
+            </div>
+          </div>
+
+          <button
+            onclick="submitProof()"
+            id="submitBtn"
+            class="w-full bg-primary text-on-primary py-4 rounded-xl font-button text-lg hover:bg-primary-container transition-colors active:scale-95 flex items-center justify-center gap-2"
+          >
+            <span class="material-symbols-outlined">verified</span>
+            Submit Proof On-Chain
+          </button>
+        </div>
+
+        <p class="mt-lg text-center font-body-md text-on-surface-variant">
+          Proof submitted?
+          <a href="dashboard.html" class="text-secondary font-bold underline"
+            >View your dashboard →</a
+          >
+        </p>
+      </div>
+    </main>
+
+    <footer
+      class="bg-surface-container-highest py-lg border-t border-outline-variant/10"
+    >
+      <div
+        class="max-w-[1280px] mx-auto px-gutter flex justify-between items-center"
+      >
+        <div class="text-primary font-bold font-h3">Proof of Good</div>
+        <p class="text-on-surface-variant text-sm">
+          © 2024 Proof of Good Protocol
+        </p>
+      </div>
+    </footer>
+
+    <nav
+      class="lg:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-surface z-50 rounded-t-xl shadow-[0_-4px_12px_rgba(45,71,57,0.08)]"
+    >
+      <a
+        href="index.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">home</span
+        ><span class="font-label-sm text-xs">Home</span></a
+      >
+      <a
+        href="missions.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">target</span
+        ><span class="font-label-sm text-xs">Missions</span></a
+      >
+      <a
+        href="submit-proof.html"
+        class="flex flex-col items-center bg-primary-container text-on-primary-container rounded-full px-4 py-1"
+        ><span class="material-symbols-outlined">upload_file</span
+        ><span class="font-label-sm text-xs">Proof</span></a
+      >
+      <a
+        href="dashboard.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">person</span
+        ><span class="font-label-sm text-xs">Dashboard</span></a
+      >
+      <a
+        href="whats-next.html"
+        class="flex flex-col items-center text-on-surface-variant"
+        ><span class="material-symbols-outlined">rocket_launch</span
+        ><span class="font-label-sm text-xs">Roadmap</span></a
+      >
+    </nav>
+
+    <script src="solana.js"></script>
+    <script>
+      const PROGRAM_ID_PK = new solanaWeb3.PublicKey(
+        "EDjzi1LUdi5FkQSaSYr6D1sxCzVAu84aoYTaCdtkokgG",
+      );
+
+      async function connectWallet() {
+        await window.POG.connectWallet((address) => {
+          document.getElementById("connectBtn").textContent =
+            address.slice(0, 4) + "..." + address.slice(-4);
+        });
+      }
+
+      function handleFile(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          document.getElementById("previewImg").src = ev.target.result;
+          document.getElementById("previewBox").classList.remove("hidden");
+        };
+        reader.readAsDataURL(file);
+        showToast(
+          "Photo selected. Add an IPFS link above to submit on-chain.",
+          "image",
+        );
+      }
+
+      async function submitProof() {
+        if (!window.POG.walletAddress) {
+          showToast("Connect your wallet first!", "wallet");
+          return;
+        }
+        const participantStr = document
+          .getElementById("participantPubkey")
+          .value.trim();
+        const uri = document.getElementById("proofUri").value.trim();
+        if (!participantStr) {
+          showToast("Enter your participant account address.", "error");
+          return;
+        }
+        if (!uri) {
+          showToast("Enter your proof URI.", "error");
+          return;
+        }
+
+        const btn = document.getElementById("submitBtn");
+        btn.innerHTML = `<span class="material-symbols-outlined">autorenew</span> Submitting on-chain...`;
+        btn.disabled = true;
+
+        try {
+          const conn = window.POG.connection;
+          const userPk = new solanaWeb3.PublicKey(window.POG.walletAddress);
+          const participantPk = new solanaWeb3.PublicKey(participantStr);
+
+          // Build submitProof instruction
+          // Discriminator for submitProof = sha256("global:submit_proof")[0:8]
+          const discriminator = Buffer.from([54, 241, 46, 84, 4, 212, 46, 94]);
+          const uriBytes = Buffer.from(uri, "utf8");
+          const uriLen = Buffer.alloc(4);
+          uriLen.writeUInt32LE(uriBytes.length, 0);
+          const data = Buffer.concat([discriminator, uriLen, uriBytes]);
+
+          const keys = [
+            { pubkey: participantPk, isSigner: false, isWritable: true },
+            { pubkey: userPk, isSigner: true, isWritable: false },
+          ];
+
+          const instruction = new solanaWeb3.TransactionInstruction({
+            keys,
+            programId: PROGRAM_ID_PK,
+            data,
+          });
+          const tx = new solanaWeb3.Transaction().add(instruction);
+          const { blockhash } = await conn.getLatestBlockhash();
+          tx.recentBlockhash = blockhash;
+          tx.feePayer = userPk;
+
+          const signedTx = await window.solana.signTransaction(tx);
+          const sig = await conn.sendRawTransaction(signedTx.serialize());
+          await conn.confirmTransaction(sig, "confirmed");
+
+          btn.innerHTML = `<span class="material-symbols-outlined">check_circle</span> Proof Submitted On-Chain!`;
+          btn.classList.replace("bg-primary", "bg-primary-fixed");
+          btn.classList.replace("text-on-primary", "text-on-primary-fixed");
+          showToast(
+            "Proof stored on-chain! Awaiting company approval.",
+            "check_circle",
+          );
+          showExplorerLink(sig);
+
+          setTimeout(() => (window.location.href = "dashboard.html"), 3000);
+        } catch (e) {
+          btn.innerHTML = `<span class="material-symbols-outlined">verified</span> Submit Proof On-Chain`;
+          btn.disabled = false;
+          showToast("Error: " + (e.message || "Transaction failed"), "error");
+        }
+      }
+
+      window.addEventListener("load", async () => {
+        // Auto-fill participant pubkey from sessionStorage if available
+        const keys = Object.keys(sessionStorage).filter((k) =>
+          k.startsWith("participantPubkey_"),
+        );
+        if (keys.length > 0) {
+          const latest = keys[keys.length - 1];
+          document.getElementById("participantPubkey").value =
+            sessionStorage.getItem(latest);
+          document.getElementById("autoFillNote").classList.remove("hidden");
+        }
+        await window.POG.autoConnect((address) => {
+          document.getElementById("connectBtn").textContent =
+            address.slice(0, 4) + "..." + address.slice(-4);
+        });
+      });
+    </script>
+  </body>
+</html>
